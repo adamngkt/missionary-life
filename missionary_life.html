@@ -2093,6 +2093,34 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
         body.elder-xl-font .dirb-stat-val {
             font-size: 13.5px !important;
         }
+
+        /* 手機瀏覽器（iOS Safari / Chrome 含網址列時可用高度約 640~760px）自動精簡垂直比例，讓 3 個選項一屏完整呈現免捲動 */
+        @media (max-height: 780px) {
+            #main-header { padding-top: 6px !important; padding-bottom: 6px !important; }
+            #field-rpg-canvas,
+            #pre-street-canvas { height: 150px !important; }
+            .dirb-hero-frame > svg,
+            .dirb-hero-frame > div > svg { height: 150px !important; }
+            .dirb-cap-bar { margin-bottom: 3px; font-size: 11px; }
+            .dirb-stats-strip { padding: 6px 9px; gap: 6px; }
+            .dirb-story-card { min-height: 210px; padding: 11px 12px; }
+            .dirb-story-card h3 { font-size: 19px; line-height: 1.3; margin-bottom: 4px !important; }
+            .dirb-story-card > div > p { font-size: 14.5px; line-height: 1.48; }
+            .dirb-story-card .mt-3\.5 { margin-top: 8px !important; }
+            .dirb-story-card .gap-2 { gap: 6px !important; }
+            .dirb-opt-btn { padding: 8px 11px; border-radius: 13px; }
+            .dirb-opt-title { font-size: 14.5px; line-height: 1.32; }
+            .dirb-opt-sub { font-size: 11.5px; margin-top: 2px; }
+            .dirb-dock { padding: 6px 10px calc(6px + env(safe-area-inset-bottom, 0px)); }
+            .dirb-dock-btn { padding: 7px 6px; font-size: 12.5px; }
+        }
+        @media (max-height: 670px) {
+            #field-rpg-canvas,
+            #pre-street-canvas { height: 132px !important; }
+            .dirb-hero-frame > svg,
+            .dirb-hero-frame > div > svg { height: 132px !important; }
+            .dirb-opt-btn { padding: 7px 10px; }
+        }
     </style>
 </head>
 <body class="h-[100dvh] w-screen flex items-center justify-center text-ink-900 antialiased p-0 sm:p-2 select-none overflow-hidden">
