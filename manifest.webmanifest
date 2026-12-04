@@ -1,0 +1,20 @@
+{
+  "name": "宣教人生 · Missionary Life",
+  "short_name": "宣教人生",
+  "description": "七片土地・一粒麥子的呼召與旅程：單檔可離線運行的像素風基督教宣教士生涯模擬 RPG。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F9F6F0",
+  "theme_color": "#2C5E4E",
+  "lang": "zh-Hant-HK",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
