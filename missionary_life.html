@@ -934,12 +934,13 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
         .dirb-stats-strip {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 10px;
-            padding: 9px 13px;
-            background: var(--dirb-surface);
-            border: 1px solid var(--dirb-line);
-            border-radius: 16px;
-            box-shadow: 0 2px 10px rgba(34, 27, 21, 0.03);
+            gap: 9px;
+            padding: 2px 3px 7px;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(226, 216, 197, 0.75);
+            border-radius: 0;
+            box-shadow: none;
             flex-shrink: 0;
         }
         .dirb-stat-cell {
@@ -1013,6 +1014,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
             align-items: center;
             justify-content: space-between;
             gap: 8px;
+            margin: 0 12px 6px;
             padding: 7px 10px;
             border-radius: 14px;
             background: #FBF5EA;
@@ -1139,10 +1141,10 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
         .dirb-dock {
             display: grid;
             grid-template-columns: 1.25fr 1fr 1fr;
-            gap: 8px;
-            padding: 9px 14px 12px;
-            background: rgba(249, 246, 240, 0.96);
-            border-top: 1px solid var(--dirb-line);
+            gap: 4px;
+            padding: 6px 10px calc(7px + env(safe-area-inset-bottom, 0px));
+            background: #F4EFE6;
+            border-top: 1px solid #E2D8C5;
             flex-shrink: 0;
         }
         .dirb-dock-btn {
@@ -1150,19 +1152,18 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
             align-items: center;
             justify-content: center;
             gap: 5px;
-            padding: 8px 8px;
-            border-radius: 13px;
-            background: var(--dirb-surface);
-            border: 1px solid var(--dirb-line);
-            border-bottom: 2px solid var(--dirb-line-strong);
+            padding: 7px 6px;
+            border-radius: 10px;
+            background: transparent;
+            border: 1px solid transparent;
             color: var(--dirb-ink-2);
             font-size: 12px;
             font-weight: 700;
             cursor: pointer;
-            transition: background 0.15s ease, transform 0.1s ease;
+            transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
             white-space: nowrap;
         }
-        .dirb-dock-btn:hover { background: var(--dirb-soft); color: var(--dirb-ink); }
+        .dirb-dock-btn:hover { background: rgba(44, 94, 78, 0.08); color: var(--dirb-ink); }
         .dirb-dock-btn:active { transform: translateY(1px); }
         .dirb-dock-badge {
             min-width: 16px;
@@ -1232,9 +1233,8 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
             50% { box-shadow: 0 0 0 6px rgba(184, 90, 82, 0.08); }
         }
         .dirb-dock-btn.needs-rescue {
-            background: #FDF3F1;
-            border-color: #D98A82;
-            border-bottom-color: #B85A52;
+            background: rgba(184, 90, 82, 0.13);
+            border-color: rgba(184, 90, 82, 0.36);
             color: #9A413A;
             animation: dirbSoftGlow 2s ease-in-out infinite;
         }
@@ -1274,8 +1274,8 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
             padding: 2px 8px;
         }
         .dirb-stats-strip {
-            gap: 7px;
-            padding: 9px 11px;
+            gap: 8px;
+            padding: 2px 3px 7px;
         }
         .dirb-stat-label {
             font-size: 12.5px;
@@ -1311,8 +1311,8 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
             padding: 4px 10px;
         }
         .dirb-dock-btn {
-            font-size: 13.5px;
-            padding: 9px 8px;
+            font-size: 13px;
+            padding: 7px 6px;
         }
         #game-container .text-\[10px\],
         .dirb-drawer-sheet .text-\[10px\] {
@@ -1438,10 +1438,30 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
         .rpg-showcase-stage {
             position: relative;
             flex: 0 0 auto;
-            padding: 10px 14px 10px;
-            background: linear-gradient(180deg, #F3ECE0 0%, #F9F6F0 100%);
-            border-bottom: 1px solid #E6DEC8;
+            padding: 8px 14px 4px;
+            background: transparent;
+            border-bottom: none;
         }
+        .rpg-cloud-pill {
+            position: absolute;
+            bottom: 7px;
+            right: 8px;
+            z-index: 4;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(34, 25, 16, 0.82);
+            border: 1px solid rgba(235, 200, 128, 0.52);
+            color: #FDE68A;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+            backdrop-filter: blur(4px);
+            transition: background 0.15s ease;
+        }
+        .rpg-cloud-pill:hover { background: rgba(34, 25, 16, 0.94); }
         .rpg-stage-topbar {
             display: flex;
             align-items: center;
@@ -1488,19 +1508,19 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
             display: flex;
             align-items: center;
             gap: 6px;
-            background: #FFFFFF;
-            border: 1px solid #E2D8C5;
-            border-radius: 14px;
-            padding: 5px 7px;
-            box-shadow: 0 2px 8px rgba(34, 27, 21, 0.03);
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            padding: 0;
+            box-shadow: none;
         }
         .rpg-name-input {
             flex: 1;
             min-width: 0;
-            background: #FBF9F4;
-            border: 1px solid #E6DEC8;
-            border-radius: 10px;
-            padding: 5px 10px;
+            background: #FFFFFF;
+            border: 1px solid #E2D8C5;
+            border-radius: 11px;
+            padding: 6px 10px;
             color: #221B15;
             font-size: 15px;
             font-weight: 900;
@@ -1543,14 +1563,22 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
             margin-top: 8px;
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 6px;
+            gap: 8px;
+            padding: 2px 2px 6px;
+            border-bottom: 1px solid rgba(226, 216, 197, 0.75);
             cursor: pointer;
         }
         .rpg-hud-stat {
-            background: #FFFFFF;
-            border: 1px solid #E6DEC8;
-            border-radius: 12px;
-            padding: 6px 7px;
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            padding: 1px 0;
+        }
+        .rpg-hud-stat.is-weak {
+            background: rgba(184, 90, 82, 0.09);
+            border-radius: 8px;
+            padding: 3px 5px;
+            margin: -2px -3px;
         }
         .rpg-hud-stat-top {
             display: flex;
@@ -1560,6 +1588,17 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
             font-weight: 800;
             color: #5F5347;
             margin-bottom: 3px;
+        }
+        .rpg-hud-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            font-weight: 700;
+            color: #5F5347;
+        }
+        .rpg-hud-stat.is-weak .rpg-hud-label,
+        .rpg-hud-stat.is-weak .rpg-hud-stat-val {
+            color: #9A413A;
         }
         .rpg-hud-stat-val {
             font-size: 12.5px;
@@ -1594,15 +1633,16 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
             transition: width 0.3s ease;
         }
 
-        /* 下半部：遊戲控制台面板（統一米紙暖感，無縫接軌） */
+        /* 下半部：遊戲控制台面板（焦點緊湊排列，無中間空洞） */
         .rpg-console-deck {
             flex: 1;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
+            justify-content: flex-start;
+            gap: 12px;
             background: #F9F6F0;
             color: #221B15;
-            padding: 10px 14px 12px;
+            padding: 8px 14px 12px;
             overflow-y: auto;
         }
         .rpg-guide-bar {
@@ -1820,24 +1860,25 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
         .rpg-inv-slot.is-equipped .rpg-inv-badge { display: inline-block; }
         .rpg-synergy-banner {
             margin-bottom: 8px;
-            padding: 7px 10px;
-            border-radius: 12px;
-            background: #EEF6F4;
-            border: 1px solid #C3DDD7;
+            padding: 6px 10px;
+            border-radius: 10px;
+            background: rgba(44, 94, 78, 0.07);
+            border: none;
+            border-left: 3px solid #2C5E4E;
             color: #245246;
             font-size: 12px;
             font-weight: 800;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 6px;
+            gap: 8px;
         }
         .rpg-inv-inspector {
             margin-top: 8px;
-            padding: 9px 12px;
-            border-radius: 14px;
-            background: #FFFFFF;
-            border: 1px solid #E2D6C0;
+            padding: 8px 11px;
+            border-radius: 13px;
+            background: #F3EDE2;
+            border: 1px solid #E3D9C6;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -2138,12 +2179,14 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
         }
         body.elder-xl-font #game-container .dirb-stat-label,
         body.elder-xl-font #game-container .dirb-stat-val,
+        body.elder-xl-font #game-container .rpg-hud-label,
         body.elder-xl-font #game-container .rpg-hud-stat-top,
         body.elder-xl-font #game-container .rpg-hud-stat-val {
             font-size: 15px !important;
         }
         body.elder-xl-font #game-container .dirb-glass-pill,
         body.elder-xl-font #game-container .dirb-base-pill,
+        body.elder-xl-font #game-container .rpg-cloud-pill,
         body.elder-xl-font #game-container .dirb-rate,
         body.elder-xl-font #game-container .rpg-delta-chip,
         body.elder-xl-font #game-container .rpg-step-tag,
@@ -2173,46 +2216,41 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
         @media (max-height: 860px) and (max-width: 520px), (max-height: 780px) {
             #main-header { padding-top: 5px !important; padding-bottom: 5px !important; }
             /* 選角與行囊配搭頁（STEP 1/2 & 2/2）：壓縮上方舞台與格子間距，令底部「去配裝備／確認裝備出發」一屏免捲動可見 */
-            body:not(.elder-xl-font) .rpg-showcase-stage { padding: 6px 12px 6px; }
-            body:not(.elder-xl-font) .rpg-stage-topbar { margin-bottom: 4px; }
-            body:not(.elder-xl-font) .rpg-diorama-box > div > svg { height: 112px !important; }
-            body:not(.elder-xl-font) .rpg-nameplate-bar { margin-top: 5px; padding: 3px 6px; }
-            body:not(.elder-xl-font) .rpg-name-input { padding: 3px 8px; font-size: 14px; }
-            body:not(.elder-xl-font) .rpg-hud-stats { margin-top: 5px; gap: 4px; }
-            body:not(.elder-xl-font) .rpg-hud-stat { padding: 4px 5px; border-radius: 10px; }
+            body:not(.elder-xl-font) .rpg-showcase-stage { padding: 6px 12px 2px; }
+            body:not(.elder-xl-font) .rpg-diorama-box > div > svg { height: 126px !important; }
+            body:not(.elder-xl-font) .rpg-nameplate-bar { margin-top: 6px; padding: 0; }
+            body:not(.elder-xl-font) .rpg-name-input { padding: 4px 9px; font-size: 14px; }
+            body:not(.elder-xl-font) .rpg-hud-stats { margin-top: 6px; gap: 6px; padding: 2px 2px 5px; }
+            body:not(.elder-xl-font) .rpg-hud-stat { padding: 1px 0; }
             body:not(.elder-xl-font) .rpg-hud-stat-top { margin-bottom: 2px; font-size: 11px; }
-            body:not(.elder-xl-font) .rpg-equip-slots { margin-top: 5px; gap: 6px; }
-            body:not(.elder-xl-font) .rpg-equip-slot { padding: 4px 7px; gap: 6px; border-radius: 11px; }
-            body:not(.elder-xl-font) .rpg-slot-icon { width: 24px; height: 24px; border-radius: 7px; }
-            body:not(.elder-xl-font) .rpg-console-deck { padding: 6px 12px calc(8px + env(safe-area-inset-bottom, 0px)); }
-            body:not(.elder-xl-font) .rpg-guide-bar { margin-bottom: 4px; }
-            body:not(.elder-xl-font) .rpg-tabs { margin-bottom: 6px; padding: 3px; gap: 4px; }
+            body:not(.elder-xl-font) .rpg-console-deck { padding: 6px 12px calc(8px + env(safe-area-inset-bottom, 0px)); gap: 10px; }
+            body:not(.elder-xl-font) .rpg-tabs { margin-bottom: 7px; padding: 3px; gap: 4px; }
             body:not(.elder-xl-font) .rpg-tab-btn { padding: 5px 4px; font-size: 13px; }
             body:not(.elder-xl-font) .rpg-tile-grid-2,
             body:not(.elder-xl-font) .rpg-tile-grid-3 { gap: 6px; }
-            body:not(.elder-xl-font) .rpg-tile { padding: 7px 9px; border-radius: 13px; }
-            body:not(.elder-xl-font) .rpg-synergy-banner { margin-bottom: 5px; padding: 5px 8px; font-size: 11.5px; }
+            body:not(.elder-xl-font) .rpg-tile { padding: 8px 9px; border-radius: 13px; }
+            body:not(.elder-xl-font) .rpg-synergy-banner { margin-bottom: 6px; padding: 5px 9px; font-size: 11.5px; }
             body:not(.elder-xl-font) .rpg-inv-grid { gap: 6px; }
-            body:not(.elder-xl-font) .rpg-inv-slot { padding: 6px 4px 5px; gap: 2px; border-radius: 12px; }
-            body:not(.elder-xl-font) .rpg-inv-inspector { margin-top: 5px; padding: 5px 9px; border-radius: 12px; }
-            body:not(.elder-xl-font) .rpg-console-deck > .grid.mt-3 { margin-top: 6px !important; }
-            body:not(.elder-xl-font) .rpg-console-deck > .grid button { padding-top: 8px !important; padding-bottom: 8px !important; }
+            body:not(.elder-xl-font) .rpg-inv-slot { padding: 7px 4px 6px; gap: 3px; border-radius: 13px; }
+            body:not(.elder-xl-font) .rpg-inv-inspector { margin-top: 6px; padding: 6px 9px; border-radius: 12px; }
+            body:not(.elder-xl-font) .rpg-console-deck > .grid.mt-3 { margin-top: 2px !important; }
+            body:not(.elder-xl-font) .rpg-console-deck > .grid button { padding-top: 9px !important; padding-bottom: 9px !important; }
 
             /* 工場、出發前與世界地圖頁：一屏完整呈現 */
             body:not(.elder-xl-font) #field-rpg-canvas,
-            body:not(.elder-xl-font) #pre-street-canvas { height: 152px !important; }
+            body:not(.elder-xl-font) #pre-street-canvas { height: 156px !important; }
             body:not(.elder-xl-font) .dirb-hero-frame > svg,
             body:not(.elder-xl-font) .dirb-hero-frame > div > svg { height: 146px !important; }
             body:not(.elder-xl-font) .dirb-hero-frame.compact > div > svg { height: 118px !important; }
-            body:not(.elder-xl-font) .dirb-stats-strip { padding: 6px 9px; gap: 6px; }
+            body:not(.elder-xl-font) .dirb-stats-strip { padding: 1px 2px 5px; gap: 7px; }
             body:not(.elder-xl-font) .dirb-story-card { min-height: 204px; padding: 11px 12px; }
             body:not(.elder-xl-font) .dirb-story-card h3 { font-size: 19px; line-height: 1.28; margin-bottom: 4px !important; }
             body:not(.elder-xl-font) .dirb-story-card > div > p { font-size: 14.5px; line-height: 1.45; }
             body:not(.elder-xl-font) .dirb-story-card .mt-3\.5 { margin-top: 8px !important; }
             body:not(.elder-xl-font) .dirb-story-card .gap-2 { gap: 6px !important; }
             body:not(.elder-xl-font) .dirb-opt-btn { padding: 8px 11px; border-radius: 13px; }
-            body:not(.elder-xl-font) .dirb-dock { padding: 6px 10px calc(6px + env(safe-area-inset-bottom, 0px)); }
-            body:not(.elder-xl-font) .dirb-dock-btn { padding: 7px 6px; font-size: 12.5px; }
+            body:not(.elder-xl-font) .dirb-dock { padding: 5px 10px calc(6px + env(safe-area-inset-bottom, 0px)); }
+            body:not(.elder-xl-font) .dirb-dock-btn { padding: 6px 5px; font-size: 12.5px; }
 
             /* 總結拍立得頁：精簡高度令拍立得＋傳記卡＋按鈕一屏可見 */
             body:not(.elder-xl-font) #final-legacy-scene-holder { height: 132px !important; }
@@ -3776,7 +3814,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
             document.getElementById('pixel-art-stage').innerHTML = getPixelArtSvg(artType);
             document.getElementById('pixel-popup-title').textContent = title;
             document.getElementById('pixel-popup-desc').textContent = desc;
-            document.getElementById('pixel-popup-stats').textContent = statsText;
+            document.getElementById('pixel-popup-stats').innerHTML = formatTrendTextHtml(statsText || '');
 
             // 依不同工具產生專屬飄浮粒子特效（音符／愛心／醫療十字／金光／熱氣）
             const pMap = {
@@ -4976,15 +5014,15 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
             const hudEl = document.getElementById('creation-rpg-hud');
             if (hudEl) {
                 const rows = [
-                    { k: '靈命', v: previewP.faith, c: caps.faith, col: '#D49A3A' },
-                    { k: '健康', v: previewP.resilience, c: caps.resilience, col: '#D46A62' },
-                    { k: '人際', v: previewP.trust, c: caps.trust, col: '#56A393' },
-                    { k: '資源', v: previewP.resources, c: caps.resources, col: '#6992BA' }
+                    { id: 'faith', k: '靈命', v: previewP.faith, c: caps.faith, col: '#B07A35' },
+                    { id: 'resilience', k: '健康', v: previewP.resilience, c: caps.resilience, col: '#B85A52' },
+                    { id: 'trust', k: '人際', v: previewP.trust, c: caps.trust, col: '#3D7A6E' },
+                    { id: 'resources', k: '資源', v: previewP.resources, c: caps.resources, col: '#4B6B8A' }
                 ];
                 hudEl.innerHTML = rows.map(r => `
                     <div class="rpg-hud-stat">
                         <div class="rpg-hud-stat-top">
-                            <span>${r.k}</span>
+                            <span class="rpg-hud-label">${getStatPixelIconSvg(r.id, 11)}${r.k}</span>
                             <span class="rpg-hud-stat-val">${r.v}<span class="rpg-hud-stat-cap">/${r.c}</span></span>
                         </div>
                         <div class="rpg-hud-track">
@@ -5031,7 +5069,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 shortHint: "❤️+16",
                 icon: "🍜",
                 desc: "治思鄉補體力",
-                statsTag: "❤️↑↑",
+                statsTag: "健康↑↑",
                 useEffect(p) {
                     p.resilience += 16;
                     clampStats(p);
@@ -5044,7 +5082,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 shortHint: "🤝+14❤️+8",
                 icon: "🎸",
                 desc: "破冰聚人回信心",
-                statsTag: "🤝↑↑ · ❤️↑ · 🙏↑ · 💧↑",
+                statsTag: "人際↑↑ · 健康↑ · 靈命↑ · 受洗↑",
                 useEffect(p) {
                     p.faith += 4;
                     p.resilience += 8;
@@ -5060,7 +5098,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 shortHint: "💰+11🤝+9",
                 icon: "☕",
                 desc: "招待村長省開支",
-                statsTag: "💰↑ · 🤝↑ · ❤️↑",
+                statsTag: "資源↑ · 人際↑ · 健康↑",
                 useEffect(p) {
                     p.resilience += 6;
                     p.resources += 11;
@@ -5075,7 +5113,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 shortHint: "❤️+15🤝+8",
                 icon: "💊",
                 desc: "水土不服救急藥",
-                statsTag: "❤️↑↑ · 🤝↑ · 💰↑",
+                statsTag: "健康↑↑ · 人際↑ · 資源↑",
                 useEffect(p) {
                     p.resilience += 15;
                     p.resources += 4;
@@ -5090,7 +5128,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 shortHint: "🙏+16❤️+4",
                 icon: "📜",
                 desc: "軟弱時重燃信心",
-                statsTag: "🙏↑↑ · ❤️↑",
+                statsTag: "靈命↑↑ · 健康↑",
                 useEffect(p) {
                     p.faith += 16;
                     p.resilience += 4;
@@ -5104,7 +5142,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 shortHint: "💰+14❤️+8",
                 icon: "🔦",
                 desc: "停電照明省經費",
-                statsTag: "💰↑↑ · ❤️↑",
+                statsTag: "資源↑↑ · 健康↑",
                 useEffect(p) {
                     p.resources += 14;
                     p.resilience += 8;
@@ -9222,7 +9260,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                     <div class="bg-white rounded-2xl border border-[#E6DEC8] p-3 space-y-1">
                         <div class="flex items-center justify-between text-xs font-black text-[#221B15]">
                             <span>目前：${caps.stage}</span>
-                            <span class="text-[#8E5F24]">🙏${caps.faith} · ❤️${caps.resilience} · 🤝${caps.trust} · 💰${caps.resources}</span>
+                            <span class="font-bold"><span style="color:#9A6826;">靈命${caps.faith}</span><span style="color:#D2C6B5;margin:0 3px;">·</span><span style="color:#B85A52;">健康${caps.resilience}</span><span style="color:#D2C6B5;margin:0 3px;">·</span><span style="color:#3D7A6E;">人際${caps.trust}</span><span style="color:#D2C6B5;margin:0 3px;">·</span><span style="color:#4B6B8A;">資源${caps.resources}</span></span>
                         </div>
                         <p class="text-xs text-[#5F5347] leading-snug">斜紋區代表待解鎖潛力，隨年資與抉擇即時變動。</p>
                     </div>
@@ -9321,10 +9359,39 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
             return parts.join(' · ');
         }
 
-        // 極簡動向符號（隱藏具體加減數字，以直覺箭頭呈現方向與幅度）
-        function formatDirBStatTrend(statPreviewStr) {
+        // 全遊戲統一 16-bit 四維像素圖示（靈命十字架／健康紅心／人際雙人／資源金幣）
+        function getStatPixelIconSvg(key, size = 11) {
+            if (key === 'faith') {
+                return `<svg width="${size}" height="${size}" viewBox="0 0 12 12" shape-rendering="crispEdges" style="flex-shrink:0;"><rect x="5" y="1" width="2" height="10" fill="#B07A35"/><rect x="2" y="4" width="8" height="2" fill="#B07A35"/></svg>`;
+            }
+            if (key === 'resilience') {
+                return `<svg width="${size}" height="${size}" viewBox="0 0 12 12" shape-rendering="crispEdges" style="flex-shrink:0;"><rect x="2" y="2" width="3" height="2" fill="#B85A52"/><rect x="7" y="2" width="3" height="2" fill="#B85A52"/><rect x="1" y="4" width="10" height="3" fill="#B85A52"/><rect x="3" y="7" width="6" height="2" fill="#B85A52"/><rect x="5" y="9" width="2" height="2" fill="#B85A52"/></svg>`;
+            }
+            if (key === 'trust') {
+                return `<svg width="${size}" height="${size}" viewBox="0 0 12 12" shape-rendering="crispEdges" style="flex-shrink:0;"><rect x="2" y="2" width="3" height="3" fill="#3D7A6E"/><rect x="7" y="2" width="3" height="3" fill="#3D7A6E"/><rect x="1" y="6" width="10" height="4" fill="#3D7A6E"/></svg>`;
+            }
+            return `<svg width="${size}" height="${size}" viewBox="0 0 12 12" shape-rendering="crispEdges" style="flex-shrink:0;"><rect x="3" y="2" width="6" height="8" fill="#4B6B8A"/><rect x="2" y="3" width="8" height="6" fill="#4B6B8A"/><rect x="5" y="4" width="2" height="4" fill="#F9F6F0"/></svg>`;
+        }
+
+        // 極簡四色雙字中文動向標籤（與四維條同色，零 Emoji 誤解）
+        function formatDirBStatTrend(statPreviewStr, opts = {}) {
             if (!statPreviewStr) return '';
-            const iconMap = { '🙏': '🙏', '🛡️': '🙏', '❤️': '❤️', '⚡': '❤️', '🤝': '🤝', '🗣️': '🤝', '💰': '💰' };
+            const statMeta = {
+                '🙏': { label: '靈命', color: '#9A6826' },
+                '🛡️': { label: '靈命', color: '#9A6826' },
+                '靈命': { label: '靈命', color: '#9A6826' },
+                '❤️': { label: '健康', color: '#B85A52' },
+                '❤': { label: '健康', color: '#B85A52' },
+                '⚡': { label: '健康', color: '#B85A52' },
+                '健康': { label: '健康', color: '#B85A52' },
+                '🤝': { label: '人際', color: '#3D7A6E' },
+                '🗣️': { label: '人際', color: '#3D7A6E' },
+                '人際': { label: '人際', color: '#3D7A6E' },
+                '💰': { label: '資源', color: '#4B6B8A' },
+                '資源': { label: '資源', color: '#4B6B8A' },
+                '💧': { label: '受洗', color: '#2C5E4E' },
+                '受洗': { label: '受洗', color: '#2C5E4E' }
+            };
             const totals = {};
             const order = [];
             const re = /([^\d+\-\s]+)([+-]?\d+)/g;
@@ -9332,22 +9399,36 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
             while ((m = re.exec(statPreviewStr)) !== null) {
                 const num = parseInt(m[2]) || 0;
                 if (num === 0) continue;
-                const key = iconMap[m[1].trim()] || m[1].trim();
-                if (!(key in totals)) {
-                    totals[key] = 0;
-                    order.push(key);
+                const rawKey = m[1].trim();
+                const meta = statMeta[rawKey] || { label: rawKey, color: '#5F5347' };
+                const k = meta.label;
+                if (!(k in totals)) {
+                    totals[k] = { val: 0, color: meta.color };
+                    order.push(k);
                 }
-                totals[key] += num;
+                totals[k].val += num;
             }
+            const dotMargin = opts.compact ? '0 2px' : '0 4px';
             const chips = [];
-            for (const key of order) {
-                const val = totals[key];
-                if (!val) continue;
+            for (const label of order) {
+                const entry = totals[label];
+                if (!entry || !entry.val) continue;
+                const val = entry.val;
                 const arrow = val >= 14 ? '↑↑' : (val > 0 ? '↑' : (val <= -14 ? '↓↓' : '↓'));
-                const col = val > 0 ? '#2C5E4E' : '#B85A52';
-                chips.push(`<span style="color:${col}; font-weight:800;">${key}${arrow}</span>`);
+                const arrowCol = val > 0 ? '#2C5E4E' : '#B85A52';
+                chips.push(`<span style="display:inline-flex;align-items:baseline;font-weight:800;white-space:nowrap;"><span style="color:${entry.color};">${label}</span><span style="color:${arrowCol};font-weight:900;margin-left:0.5px;">${arrow}</span></span>`);
             }
-            return chips.join('<span style="color:#C9BCAE; margin:0 4px;">·</span>');
+            return chips.join(`<span style="color:#D2C6B5;margin:${dotMargin};">·</span>`);
+        }
+
+        // 將純文字動向（如「健康↑↑ · 靈命↑ · 健康上限提升」）套用統一四色標示
+        function formatTrendTextHtml(text) {
+            if (!text) return '';
+            const colorMap = { '靈命': '#9A6826', '健康': '#B85A52', '人際': '#3D7A6E', '資源': '#4B6B8A', '受洗': '#2C5E4E' };
+            return String(text).replace(/(靈命|健康|人際|資源|受洗)(↑↑|↑|↓↓|↓)/g, (_, label, arrow) => {
+                const arrowCol = arrow.startsWith('↑') ? '#2C5E4E' : '#B85A52';
+                return `<span style="font-weight:800;white-space:nowrap;"><span style="color:${colorMap[label] || '#5F5347'};">${label}</span><span style="color:${arrowCol};font-weight:900;">${arrow}</span></span>`;
+            }).replace(/\s*·\s*/g, '<span style="color:#D2C6B5;margin:0 4px;">·</span>');
         }
 
         function closeHeaderMenuDrawer() {
@@ -9543,7 +9624,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 <button onclick="resolveOptionWithRoll(${idx}, '${stageContext}')" class="dirb-opt-btn ${btnMod}">
                     <div class="flex flex-col gap-0.5 min-w-0 flex-1">
                         <span class="text-[14.5px] sm:text-[15px] font-bold text-[#221B15] leading-snug">${cleanOptText || opt.text}</span>
-                        ${trendHtml ? `<span class="text-[11px] font-bold truncate" style="letter-spacing:0.02em;">${trendHtml}</span>` : ''}
+                        ${trendHtml ? `<span class="dirb-opt-sub text-[11px] font-bold" style="display:flex;flex-wrap:wrap;align-items:center;line-height:1.35;">${trendHtml}</span>` : ''}
                     </div>
                     <span class="dirb-rate ${rateCls}">${badgeLabel}</span>
                 </button>
@@ -9827,18 +9908,18 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
 
                     <div class="space-y-2">
                         <button onclick="sendPrayerLetter('FINANCE')" class="w-full text-left p-3 rounded-2xl bg-white hover:bg-[#FBF9F4] border border-[#E4DAC7] border-b-2 border-b-[#D1C3AA] transition">
-                            <div class="text-sm font-black text-[#221B15]">💰 工場經費告急</div>
-                            <div class="text-xs font-bold text-[#4B6B8A] mt-0.5">緊急特別奉獻 · 💰↑↑</div>
+                            <div class="text-sm font-black text-[#221B15]">工場經費告急</div>
+                            <div class="text-xs font-bold text-[#5F5347] mt-0.5">緊急特別奉獻 · ${formatTrendTextHtml('資源↑↑')}</div>
                         </button>
 
                         <button onclick="sendPrayerLetter('PRAYER_WARRIORS')" class="w-full text-left p-3 rounded-2xl bg-white hover:bg-[#FBF9F4] border border-[#E4DAC7] border-b-2 border-b-[#D1C3AA] transition">
-                            <div class="text-sm font-black text-[#221B15]">🙏 身心靈疲憊爭戰</div>
-                            <div class="text-xs font-bold text-[#8E5F24] mt-0.5">24 小時守望禱告 · 🙏↑↑ · ❤️↑↑</div>
+                            <div class="text-sm font-black text-[#221B15]">身心靈疲憊爭戰</div>
+                            <div class="text-xs font-bold text-[#5F5347] mt-0.5">24 小時守望禱告 · ${formatTrendTextHtml('靈命↑↑ · 健康↑↑')}</div>
                         </button>
 
                         <button onclick="sendPrayerLetter('SHORT_TERM_TEAM')" class="w-full text-left p-3 rounded-2xl bg-white hover:bg-[#FBF9F4] border border-[#E4DAC7] border-b-2 border-b-[#D1C3AA] transition">
-                            <div class="text-sm font-black text-[#221B15]">👥 邀短宣隊來配搭</div>
-                            <div class="text-xs font-bold text-[#2C5E4E] mt-0.5">帶來活力與見證 · ❤️↑ · 🤝↑↑ · 💧↑</div>
+                            <div class="text-sm font-black text-[#221B15]">邀短宣隊來配搭</div>
+                            <div class="text-xs font-bold text-[#5F5347] mt-0.5">帶來活力與見證 · ${formatTrendTextHtml('健康↑ · 人際↑↑ · 受洗↑')}</div>
                         </button>
                     </div>
 
@@ -10007,12 +10088,12 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
             const ds = after.soulsBaptized - before.souls;
             const dd = (before.disciples !== undefined) ? (after.disciplesMade - before.disciples) : 0;
             const parts = [];
-            if (df !== 0) parts.push(`🙏${df > 0 ? '+' + df : df}`);
-            if (dr !== 0) parts.push(`❤️${dr > 0 ? '+' + dr : dr}`);
-            if (dm !== 0) parts.push(`💰${dm > 0 ? '+' + dm : dm}`);
-            if (dt !== 0) parts.push(`🤝${dt > 0 ? '+' + dt : dt}`);
-            if (ds > 0) parts.push(`💧+${ds}人`);
-            if (dd > 0) parts.push(`🌱+${dd}門徒`);
+            if (df !== 0) parts.push(`靈命${df > 0 ? '+' + df : df}`);
+            if (dr !== 0) parts.push(`健康${dr > 0 ? '+' + dr : dr}`);
+            if (dm !== 0) parts.push(`資源${dm > 0 ? '+' + dm : dm}`);
+            if (dt !== 0) parts.push(`人際${dt > 0 ? '+' + dt : dt}`);
+            if (ds > 0) parts.push(`受洗+${ds}`);
+            if (dd > 0) parts.push(`門徒+${dd}`);
 
             if (parts.length === 0) return '';
             const isNetNegative = isRollFail || !isSuccess || (df + dr + dm < 0 && ds === 0);
@@ -10166,7 +10247,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                             <button type="button" onclick="selectOrigin('${o.id}')" class="rpg-tile ${o.id === window.selectedOrigin ? 'is-selected' : ''}">
                                 <span class="rpg-tile-check">✓</span>
                                 <div class="rpg-tile-title">${o.name}</div>
-                                <div class="rpg-tile-sub">${formatDirBStatTrend(o.statHint.split(' ')[0])}</div>
+                                <div class="rpg-tile-sub">${formatDirBStatTrend(o.statHint.split(' ').slice(0, 2).join(' '), { compact: true })}</div>
                                 <div class="rpg-tile-desc">${originDescs[o.id] || ''}</div>
                             </button>
                         `).join('')}
@@ -10185,7 +10266,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                             <button type="button" onclick="selectBackground('${b.id}')" class="rpg-tile ${b.id === window.selectedBackground ? 'is-selected' : ''}">
                                 <span class="rpg-tile-check">✓</span>
                                 <div class="rpg-tile-title">${cleanName(b.name)}</div>
-                                <div class="rpg-tile-sub">${formatDirBStatTrend(b.statHint.split(' ')[0])}</div>
+                                <div class="rpg-tile-sub">${formatDirBStatTrend(b.statHint, { compact: true })}</div>
                                 <div class="rpg-tile-desc">${bgDescs[b.id] || ''}</div>
                             </button>
                         `).join('')}
@@ -10197,13 +10278,18 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                     couple: '彼此守望 · 2人',
                     family: '全家見證 · 3人'
                 };
+                const mHints = {
+                    single: '資源↑ · 靈命↑',
+                    couple: '健康↑ · 人際↑',
+                    family: '人際↑ · 資源↓'
+                };
                 panel.innerHTML = `
                     <div class="rpg-tile-grid-3 dirb-fade-in">
                         ${MARITAL_STATUSES.map(m => `
                             <button type="button" onclick="selectMarital('${m.id}')" class="rpg-tile text-center ${m.id === window.selectedMarital ? 'is-selected' : ''}">
                                 <span class="rpg-tile-check">✓</span>
                                 <div class="rpg-tile-title">${m.name}</div>
-                                <div class="rpg-tile-sub">${formatDirBStatTrend(m.statHint.split(' ')[0])}</div>
+                                <div class="rpg-tile-sub">${formatTrendTextHtml(mHints[m.id] || '')}</div>
                                 <div class="rpg-tile-desc">${mDescs[m.id] || ''}</div>
                             </button>
                         `).join('')}
@@ -10212,10 +10298,10 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
             } else {
                 const curAge = parseInt(window.selectedAge || 30);
                 const tiers = [
-                    { age: 25, label: '青年熱血', range: '22–28歲', hint: '❤️↑ · 體力充沛' },
-                    { age: 32, label: '壯年均衡', range: '29–39歲', hint: '❤️↑ · 🤝↑ 均衡' },
-                    { age: 44, label: '中年沉穩', range: '40–49歲', hint: '🙏↑ · 💰↑ 穩重' },
-                    { age: 54, label: '熟齡委身', range: '50–60歲', hint: '🙏↑↑ · 銀髮拄杖' }
+                    { age: 25, label: '青年熱血', range: '22–28歲', hint: formatTrendTextHtml('健康↑ · 體力充沛') },
+                    { age: 32, label: '壯年均衡', range: '29–39歲', hint: formatTrendTextHtml('健康↑ · 人際↑') },
+                    { age: 44, label: '中年沉穩', range: '40–49歲', hint: formatTrendTextHtml('靈命↑ · 資源↑') },
+                    { age: 54, label: '熟齡委身', range: '50–60歲', hint: formatTrendTextHtml('靈命↑↑ · 銀髮拄杖') }
                 ];
                 const activeIdx = curAge <= 28 ? 0 : (curAge <= 39 ? 1 : (curAge <= 49 ? 2 : 3));
                 panel.innerHTML = `
@@ -10258,22 +10344,19 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
             const btnJournal = document.getElementById('btn-journal');
             if (btnJournal) btnJournal.classList.add('hidden');
 
+            const cloudBless = getLegacyCloudBlessing();
             const container = document.getElementById('app-view');
             container.innerHTML = `
                 <div class="rpg-select-screen dirb-fade-in">
-                    <!-- 上半部：RPG 角色聚光燈舞台 + 銘牌 + 能力上限面板 -->
+                    <!-- 上半部：RPG 角色聚光燈舞台 + 簡潔銘牌 + 無框四維 HUD -->
                     <section class="rpg-showcase-stage">
-                        <div class="rpg-stage-topbar">
-                            <span class="rpg-screen-title">✦ CHARACTER SELECT · 角色建立</span>
-                            <span class="rpg-step-tag">STEP 1 / 2</span>
-                        </div>
-
                         <div class="rpg-diorama-box">
                             <div id="creation-pixel-stage"></div>
                             <div class="dirb-overlay-top">
                                 <span class="dirb-glass-pill" id="creation-pill-left">30歲 · 單身</span>
                                 <span class="dirb-glass-pill" id="creation-pill-right">本地差會</span>
                             </div>
+                            ${cloudBless.count ? `<button type="button" onclick="openMissionaryEncyclopediaModal()" class="rpg-cloud-pill" title="雲彩見證祝福：${cloudBless.label}">☁️ 祝福 ${cloudBless.count}/22 ▸</button>` : ''}
                         </div>
 
                         <!-- 角色銘牌 + 隨機 + 性別 -->
@@ -10287,27 +10370,13 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                             </div>
                         </div>
 
-                        <!-- 即時四維與上限 HUD（點擊可看上限說明） -->
+                        <!-- 即時四維與上限 HUD（無框極簡橫條，點擊可看上限說明） -->
                         <div id="creation-rpg-hud" class="rpg-hud-stats" onclick="openCapInfoModal()" title="點按檢視動態上限說明"></div>
-                        ${(() => {
-                            const cl = getLegacyCloudBlessing();
-                            if (!cl.count) return '';
-                            return `
-                                <button type="button" onclick="openMissionaryEncyclopediaModal()" class="mt-2 w-full px-3 py-1.5 rounded-xl bg-[#FBF4E7] hover:bg-[#F5E8D0] border border-[#E5D1AC] flex items-center justify-between text-left transition">
-                                    <span class="text-[11px] font-black text-[#8E5F24]">☁️ 雲彩見證祝福（圖鑑 ${cl.count}/22）</span>
-                                    <span class="text-[11px] font-bold text-[#5F5347]">${cl.label} ▸</span>
-                                </button>
-                            `;
-                        })()}
                     </section>
 
-                    <!-- 下半部：步驟引導式 RPG 控制台分頁卡槽 -->
+                    <!-- 下半部：焦點集中式 RPG 控制台分頁卡槽 -->
                     <section class="rpg-console-deck">
                         <div>
-                            <div class="rpg-guide-bar">
-                                <span id="creation-guide-text" class="rpg-guide-text">步驟 1/4：選擇差派你的機構或教會</span>
-                                <span id="creation-guide-prog" class="rpg-guide-step">已完成 1/4</span>
-                            </div>
                             <div class="rpg-tabs" role="tablist">
                                 <button type="button" data-tab="origin" onclick="switchCreationTab('origin')" class="rpg-tab-btn is-active">差派</button>
                                 <button type="button" data-tab="bg" onclick="switchCreationTab('bg')" class="rpg-tab-btn">專長</button>
@@ -10317,7 +10386,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                             <div id="creation-tab-panel"></div>
                         </div>
 
-                        <div class="grid grid-cols-3 gap-2 mt-3">
+                        <div class="grid grid-cols-3 gap-2">
                             <button type="button" id="creation-next-tab-btn" onclick="cycleNextCreationTab()"
                                 class="py-3 bg-white hover:bg-[#FBF9F4] border border-[#E6DEC8] border-b-2 border-b-[#D5C8B0] text-[#5F5347] font-black text-sm rounded-2xl transition">
                                 選專長 ▸
@@ -10561,22 +10630,17 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
             const caps = getStatCaps(player);
             const cleanBg = (player && player.background ? player.background.name : '').replace(/^[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]+\s*/u, '');
             const hudRows = [
-                { k: '靈命', v: player.faith, c: caps.faith, col: '#D49A3A', weak: syn.weakestKey === 'faith' },
-                { k: '健康', v: player.resilience, c: caps.resilience, col: '#D46A62', weak: syn.weakestKey === 'resilience' },
-                { k: '人際', v: player.trust, c: caps.trust, col: '#56A393', weak: syn.weakestKey === 'trust' },
-                { k: '資源', v: player.resources, c: caps.resources, col: '#6992BA', weak: syn.weakestKey === 'resources' }
+                { id: 'faith', k: '靈命', v: player.faith, c: caps.faith, col: '#B07A35', weak: syn.weakestKey === 'faith' },
+                { id: 'resilience', k: '健康', v: player.resilience, c: caps.resilience, col: '#B85A52', weak: syn.weakestKey === 'resilience' },
+                { id: 'trust', k: '人際', v: player.trust, c: caps.trust, col: '#3D7A6E', weak: syn.weakestKey === 'trust' },
+                { id: 'resources', k: '資源', v: player.resources, c: caps.resources, col: '#4B6B8A', weak: syn.weakestKey === 'resources' }
             ];
 
             const container = document.getElementById('app-view');
             container.innerHTML = `
                 <div class="rpg-select-screen dirb-fade-in">
-                    <!-- 上半部：你的專屬宣教士角色舞台 + 四維短板檢視 + 2 格裝備槽 -->
+                    <!-- 上半部：專屬宣教士木箱舞台 + 無框四維短板檢視 -->
                     <section class="rpg-showcase-stage">
-                        <div class="rpg-stage-topbar">
-                            <span class="rpg-screen-title">✦ LOADOUT · 專屬裝備配搭</span>
-                            <span id="luggage-count-pill" class="rpg-step-tag">已裝備 ${selectedLuggageIds.length} / 2</span>
-                        </div>
-
                         <div class="rpg-diorama-box">
                             <div id="luggage-pixel-stage">${buildLoadoutPixelStageSvg()}</div>
                             <div class="dirb-overlay-top">
@@ -10585,12 +10649,12 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                             </div>
                         </div>
 
-                        <!-- 保留角色四維 HUD 方便對照短板配裝備 -->
-                        <div class="rpg-hud-stats">
+                        <!-- 保留角色四維 HUD 方便對照短板配裝備（與工場統一像素圖示） -->
+                        <div class="rpg-hud-stats" onclick="openCapInfoModal()" title="點按檢視動態上限說明">
                             ${hudRows.map(r => `
-                                <div class="rpg-hud-stat" style="${r.weak ? 'border-color:#D98A82; background:#FDF3F1;' : ''}">
+                                <div class="rpg-hud-stat ${r.weak ? 'is-weak' : ''}">
                                     <div class="rpg-hud-stat-top">
-                                        <span>${r.k}${r.weak ? '!' : ''}</span>
+                                        <span class="rpg-hud-label">${getStatPixelIconSvg(r.id, 11)}${r.k}${r.weak ? '!' : ''}</span>
                                         <span class="rpg-hud-stat-val">${r.v}<span class="rpg-hud-stat-cap">/${r.c}</span></span>
                                     </div>
                                     <div class="rpg-hud-track">
@@ -10600,17 +10664,14 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                                 </div>
                             `).join('')}
                         </div>
-
-                        <div id="luggage-equip-slots" class="rpg-equip-slots">
-                            ${buildEquipSlotsHtml()}
-                        </div>
                     </section>
 
-                    <!-- 下半部：角色專屬配搭建議 + 3×2 RPG 道具背包格 + 詳情欄 -->
+                    <!-- 下半部：精簡配搭建議 + 唯一主角 3×2 背包格 + 簡潔詳情條 -->
                     <section class="rpg-console-deck">
                         <div>
                             <div class="rpg-synergy-banner">
-                                <span>★ ${syn.tip}</span>
+                                <span class="truncate">★ ${syn.tip}</span>
+                                <span id="luggage-count-pill" class="px-2 py-0.5 rounded-full bg-white text-[#2C5E4E] text-[11px] font-black flex-shrink-0" style="border:1px solid #C3DDD7;">已裝備 ${selectedLuggageIds.length} / 2</span>
                             </div>
 
                             <div class="rpg-inv-grid">
@@ -10624,7 +10685,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                                             <span class="rpg-inv-badge">E</span>
                                             <div class="rpg-slot-icon" style="background:#F5EFE3; border-color:#E2D6C0;">${getLuggagePixelIconSvg(item.id)}</div>
                                             <span class="text-sm font-black text-[#221B15]">${item.name}</span>
-                                            <span class="text-[11px] font-bold text-[#8E5F24] leading-none">${formatDirBStatTrend(item.shortHint.split(' ')[0])}</span>
+                                            <span class="text-[10.5px] font-bold leading-tight text-center" style="display:flex;flex-wrap:wrap;justify-content:center;">${formatDirBStatTrend(item.shortHint, { compact: true })}</span>
                                         </button>
                                     `;
                                 }).join('')}
@@ -10635,7 +10696,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                             </div>
                         </div>
 
-                        <div class="grid grid-cols-3 gap-2 mt-3">
+                        <div class="grid grid-cols-3 gap-2">
                             <button type="button" onclick="playFx('tap'); renderCharacterCreation();"
                                 class="py-3 bg-white hover:bg-[#FBF9F4] border border-[#E6DEC8] border-b-2 border-b-[#D5C8B0] text-[#5F5347] font-black text-sm rounded-2xl transition">
                                 ◀ 選角
@@ -11769,7 +11830,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                             <div class="text-[10.5px] font-black tracking-widest text-[#B07A35] uppercase">${isTermDue ? 'TERM CROSSROADS · 任期屆滿抉擇' : 'FIELD OPTIONS · 轉換與返鄉'}</div>
                             <h3 class="serif-font text-xl font-black text-[#221B15] mt-0.5">🧭 ${player.age} 歲 · 下一步方向</h3>
                             <div class="text-xs font-bold text-[#5F5347] mt-1">
-                                🙏 ${player.faith} · ❤️ ${player.resilience} · 🤝 ${player.trust} · 💰 ${player.resources}
+                                <span style="color:#9A6826;">靈命 ${player.faith}</span><span style="color:#D2C6B5;margin:0 4px;">·</span><span style="color:#B85A52;">健康 ${player.resilience}</span><span style="color:#D2C6B5;margin:0 4px;">·</span><span style="color:#3D7A6E;">人際 ${player.trust}</span><span style="color:#D2C6B5;margin:0 4px;">·</span><span style="color:#4B6B8A;">資源 ${player.resources}</span>
                             </div>
                         </div>
                         ${!isTermDue ? `<button onclick="document.getElementById('crossroads-modal')?.remove()" class="w-7 h-7 rounded-full bg-[#EFE9DD] hover:bg-[#E4DAC7] text-[#5F5347] text-sm font-black flex items-center justify-center flex-shrink-0">✕</button>` : ''}
@@ -12108,7 +12169,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                     tabLabel: "☕ 安息休養",
                     title: "冰室嘆茶 · 深度安息團聚",
                     desc: `回${originName}陪伴家人、徹底調養透支的身心。`,
-                    previewTag: "❤️↑↑ · 💰↑ · 🙏↑ · 健康上限提升",
+                    previewTag: "健康↑↑ · 資源↑ · 靈命↑ · 健康上限提升",
                     applyChoice(p) {
                         p.capBonus = p.capBonus || { faith: 0, resilience: 0, trust: 0, resources: 0 };
                         p.capBonus.resilience = Math.min(18, (p.capBonus.resilience || 0) + 3);
@@ -12121,7 +12182,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                     tabLabel: "📖 巡迴講道",
                     title: `登台證道 · 挑旺【${fieldName}】代禱網`,
                     desc: `走訪教會分享工場見證，堅固跨堂會代禱守望。`,
-                    previewTag: "🙏↑↑ · ❤️↑ · 🤝↑ · 重置代禱信",
+                    previewTag: "靈命↑↑ · 健康↑ · 人際↑ · 重置代禱信",
                     applyChoice(p) {
                         p.capBonus = p.capBonus || { faith: 0, resilience: 0, trust: 0, resources: 0 };
                         p.capBonus.faith = Math.min(18, (p.capBonus.faith || 0) + 3);
@@ -12132,10 +12193,10 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                     }
                 },
                 fundraise: {
-                    tabLabel: "💰 籌募補給",
+                    tabLabel: "🎒 籌募補給",
                     title: "異象籌募 · 充實經費重整行囊",
                     desc: `擺攤分享事工藍圖，充實經費並補齊隨身行囊。`,
-                    previewTag: "💰↑↑ · ❤️↑ · 補滿已用行囊",
+                    previewTag: "資源↑↑ · 健康↑ · 補滿已用行囊",
                     applyChoice(p) {
                         p.resources += 28; p.resilience += 12; p.faith += 6;
                         let itemBonusNote = '';
@@ -12197,7 +12258,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                                     <div class="p-3 rounded-xl bg-[#FAF7F0] border border-[#EAE2D0] space-y-1.5 text-left">
                                         <div class="serif-font text-base font-black text-[#221B15]">${cfg.title}</div>
                                         <p class="text-xs sm:text-sm text-[#5F5347] font-medium leading-relaxed">${cfg.desc}</p>
-                                        <div class="pt-1 text-xs font-black text-[#2C5E4E]">✦ 預期收穫：${cfg.previewTag}</div>
+                                        <div class="pt-1 text-xs font-bold text-[#5F5347]">✦ 預期收穫：${formatTrendTextHtml(cfg.previewTag)}</div>
                                     </div>
                                 </section>
                             ` : `
@@ -12390,19 +12451,19 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 {
                     title: "主日學代禱卡與鳳梨酥",
                     desc: "看見孩童寫著「為宣教士祈禱」，眼眶頓時濕潤！",
-                    statsText: "❤️↑↑ · 🙏↑",
+                    statsText: "健康↑↑ · 靈命↑",
                     apply(p){ p.resilience += 18; p.faith += 10; }
                 },
                 {
                     title: "無名氏緊急奉獻",
                     desc: "字條寫著：「主知道你的需要，請安心服事！」",
-                    statsText: "💰↑↑",
+                    statsText: "資源↑↑",
                     apply(p){ p.resources += 22; }
                 },
                 {
                     title: "阿媽寄來的臘味湯包",
                     desc: "熟悉故鄉香氣飄滿屋，全隊大飽口福！",
-                    statsText: "❤️↑↑ · 🤝↑",
+                    statsText: "健康↑↑ · 人際↑",
                     apply(p){ p.resilience += 15; p.trust += 10; }
                 }
             ];
@@ -13359,22 +13420,12 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
             container.innerHTML = `
                 <div class="flex flex-col h-full justify-between overflow-hidden">
                     <div class="flex-1 overflow-y-auto overflow-x-hidden px-3.5 pt-2.5 pb-3 flex flex-col gap-3 dirb-fade-in">
-                        <!-- 1. 上帝視角 16-bit 像素旅途 RPG 舞台 -->
+                        <!-- 1. 上帝視角 16-bit 像素旅途 RPG 舞台（視野清透，只保留頂部兩粒極簡資訊） -->
                         <section id="field-rpg-hero-frame" class="dirb-hero-frame" onclick="skipFieldWalk()">
                             <canvas id="field-rpg-canvas" width="240" height="148"></canvas>
                             <div class="dirb-overlay-top">
-                                <span class="dirb-glass-pill">${player.isObedientCalling ? '🕊️' : ''}${player.field.name} · ${player.age}歲(第${player.yearOnField}年)</span>
+                                <span class="dirb-glass-pill cursor-pointer" style="pointer-events:auto;" onclick="event.stopPropagation(); openJournalModal();" title="點擊查看宣教足跡與基地等級">${player.isObedientCalling ? '🕊️' : ''}${player.field.name} · ${player.age}歲(第${player.yearOnField}年)</span>
                                 <span class="dirb-glass-pill flex-shrink-0" id="field-rpg-fruit-pill">💧${player.soulsBaptized} · 🌱${player.disciplesMade} · ⛪${player.churchesPlanted}</span>
-                            </div>
-                            <div class="dirb-overlay-bottom">
-                                <span class="dirb-glass-pill">
-                                    <span class="rpg-status-dot ${isWalkingNow ? '' : 'paused'}" id="field-rpg-status-dot"></span>
-                                    <span id="field-rpg-status-text">${isWalkingNow ? '向前漫步中…' : '遇見事件！請作抉擇'}</span>
-                                </span>
-                                <span class="dirb-base-pill" id="field-rpg-base-pill">
-                                    <span>基地 Lv.${baseInfo.lv} ${baseInfo.name}</span>
-                                    <span class="dirb-base-dots">${baseDotsHtml}</span>
-                                </span>
                             </div>
                         </section>
 
@@ -15680,6 +15731,19 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                         </div>
 
                         <div class="overflow-y-auto pr-0.5 space-y-3 flex-1">
+                            ${player.field ? (() => {
+                                const bInfo = getPixelBaseStage(player);
+                                const bDots = [1, 2, 3, 4].map(i => `<span class="dirb-base-dot ${i <= bInfo.lv ? 'on' : ''}"></span>`).join('');
+                                return `
+                                    <div class="bg-white rounded-2xl border border-[#E6DEC8] px-3 py-2 flex items-center justify-between gap-2">
+                                        <div class="min-w-0">
+                                            <div class="text-[10.5px] font-bold text-[#96897B]">${player.field.name} · 宣教基地進度</div>
+                                            <div class="text-xs font-black text-[#221B15] truncate">基地 Lv.${bInfo.lv} ${bInfo.name}</div>
+                                        </div>
+                                        <span class="dirb-base-dots flex-shrink-0">${bDots}</span>
+                                    </div>
+                                `;
+                            })() : ''}
                             <!-- 典藏榮譽徽章牆 -->
                             <div class="bg-white rounded-2xl border border-[#E6DEC8] p-3 space-y-2">
                                 <div class="flex items-center justify-between">

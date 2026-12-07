@@ -1,4 +1,4 @@
-const CACHE_NAME = 'missionary-life-v7';
+const CACHE_NAME = 'missionary-life-v8';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
