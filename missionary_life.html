@@ -5179,7 +5179,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                         id: "faith_check_pre_parents",
                         isFaithCheck: true,
                         text: "🙏【信心】握阿媽手流淚祝禱",
-                        statPreview: "🙏+18 ❤️+14 💰0",
+                        statPreview: "🙏+18 ❤️+14 💰0 🤝+10",
                         onSuccess(p) {
                             p.faith += 18; p.resilience += 14; p.trust += 10;
                             return "阿媽熱淚盈眶：「下週跟你去教會看看！」";
@@ -5246,9 +5246,9 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                     },
                     {
                         text: "✋ 瀟灑辭職，全心宣教",
-                        statPreview: "🙏+18 ❤️+8 💰+5",
+                        statPreview: "🙏+18 ❤️+8 🤝+6",
                         apply(p) {
-                            p.faith += 18; p.resilience += 8; p.resources += 5;
+                            p.faith += 18; p.resilience += 8; p.trust += 6;
                             return "同事為你辦歡送會，幾位未信同事深受感動。";
                         }
                     },
@@ -5642,7 +5642,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                         },
                         {
                             text: "🍚 開糧倉與村民共渡難關",
-                            statPreview: "🙏+10 ❤️0 💰-18",
+                            statPreview: "🙏+10 ❤️0 💰-18 🤝+20",
                             apply(p) {
                                 p.faith += 10; p.resources -= 18; p.trust += 20; p.soulsBaptized += 6;
                                 return "患難見真情，村民讚：「基督的愛比山高！」";
@@ -5652,7 +5652,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                             id: "faith_check_mekong_mudslide",
                             isFaithCheck: true,
                             text: "🙏【信心】祈禱帶村民搭竹橋",
-                            statPreview: "🙏+15 ❤️+8 💰0",
+                            statPreview: "🙏+15 ❤️+8 💰0 🤝+17",
                             onSuccess(p) {
                                 p.faith += 15; p.resilience += 8; p.trust += 17; p.soulsBaptized += 15; p.churchesPlanted += 1;
                                 return "暴雨奇蹟放晴，孕婦順產，全村高呼耶穌為主！";
@@ -5689,7 +5689,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                             id: "faith_check_mekong_branch",
                             isFaithCheck: true,
                             text: "🙏【信心】辦跨谷讚美會見證",
-                            statPreview: "🙏+15 ❤️+10 💰0",
+                            statPreview: "🙏+15 ❤️+10 💰0 🤝+15",
                             onSuccess(p) {
                                 p.faith += 15; p.resilience += 10; p.trust += 15; p.soulsBaptized += 16; p.churchesPlanted += 1;
                                 return "歌聲迴盪山谷，兩座宿敵山寨在十架前和好！";
@@ -5815,7 +5815,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                             id: "faith_check_na_secret",
                             isFaithCheck: true,
                             text: "🙏【信心】通宵跪禱求庇護",
-                            statPreview: "🙏+15 ❤️+5 💰0",
+                            statPreview: "🙏+15 ❤️+8 💰0",
                             onSuccess(p) {
                                 p.faith += 15; p.resilience += 8; p.disciplesMade += 4;
                                 awardBadge("🛡️", "患難庇護");
@@ -5844,7 +5844,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                     options: [
                         {
                             text: "💧 引太陽能滴灌擴建水源",
-                            statPreview: "🙏+12 ❤️-10 💰-20",
+                            statPreview: "🙏+12 ❤️-10 💰-20 🤝+15",
                             apply(p) {
                                 p.faith += 12; p.resilience -= 10; p.resources -= 20; p.trust += 15; p.soulsBaptized += 6;
                                 return "活水湧流止息干戈，酋長讚你使人和睦！";
@@ -5862,7 +5862,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                             id: "faith_check_na_sandstorm",
                             isFaithCheck: true,
                             text: "🙏【信心】調解兩族合力挖井",
-                            statPreview: "🙏+15 ❤️+10 💰0",
+                            statPreview: "🙏+15 ❤️+10 💰0 🤝+19",
                             onSuccess(p) {
                                 p.faith += 15; p.resilience += 10; p.trust += 19; p.soulsBaptized += 10; p.churchesPlanted += 1;
                                 return "地底湧出清泉，兩族酋長放下彎刀相擁祈禱！";
@@ -5881,7 +5881,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                     options: [
                         {
                             text: "🫖 奉茶以尋迷羊比喻回應",
-                            statPreview: "🙏+16 ❤️+4 💰-4",
+                            statPreview: "🙏+16 ❤️+4 💰-4 🤝+15",
                             apply(p) {
                                 p.faith += 16; p.resilience += 4; p.resources -= 4; p.trust += 15; p.soulsBaptized += 5; p.disciplesMade += 2;
                                 return "沙漠牧羊比喻扣人心弦，老教師沉思點頭！";
@@ -5889,7 +5889,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                         },
                         {
                             text: "📖 贈阿語詩篇與福音書",
-                            statPreview: "🙏+12 ❤️+4 💰-10",
+                            statPreview: "🙏+12 ❤️+4 💰-10 🤝+18",
                             apply(p) {
                                 p.faith += 12; p.resilience += 4; p.resources -= 10; p.trust += 18; p.soulsBaptized += 4;
                                 return "茶客傳閱詩篇金句，福音種子悄落心田！";
@@ -5899,7 +5899,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                             id: "faith_check_na_tea",
                             isFaithCheck: true,
                             text: "🙏【信心】分享生命改變見證",
-                            statPreview: "🙏+15 ❤️+10 💰0",
+                            statPreview: "🙏+15 ❤️+10 💰0 🤝+17",
                             onSuccess(p) {
                                 p.faith += 15; p.resilience += 10; p.trust += 17; p.soulsBaptized += 9; p.disciplesMade += 3;
                                 return "全場寂靜，老教師深夜登門盼更認識耶穌！";
@@ -6007,7 +6007,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                         },
                         {
                             text: "🌟【創意】草藥配退燒貼護理",
-                            statPreview: "🙏+16 ❤️+8 💰-4",
+                            statPreview: "🙏+16 ❤️+8 💰-4 🤝+15",
                             apply(p) {
                                 p.faith += 16; p.resilience += 8; p.resources -= 4; p.trust += 15; p.soulsBaptized += 12;
                                 awardBadge("🌴", "雨林醫者");
@@ -6056,7 +6056,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                     options: [
                         {
                             text: "📸 勸阻火拼，拍照報警",
-                            statPreview: "🙏+16 ❤️-14 💰-8",
+                            statPreview: "🙏+16 ❤️-14 💰-8 🤝+15",
                             apply(p) {
                                 p.faith += 16; p.resilience -= 14; p.resources -= 8; p.trust += 15; p.soulsBaptized += 9;
                                 return "環保警察及時趕到驅離盜木者，免去流血衝突！";
@@ -6074,7 +6074,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                             id: "faith_check_amz_loggers",
                             isFaithCheck: true,
                             text: "🙏【信心】捧聖經勸頭目悔改",
-                            statPreview: "🙏+15 ❤️+10 💰0",
+                            statPreview: "🙏+15 ❤️+10 💰0 🤝+17",
                             onSuccess(p) {
                                 p.faith += 15; p.resilience += 10; p.trust += 17; p.soulsBaptized += 15;
                                 return "頭目想起母親禱告，落淚棄槍下令撤出雨林！";
@@ -6093,7 +6093,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                     options: [
                         {
                             text: "🤝 帶信徒划獨木舟去和好",
-                            statPreview: "🙏+18 ❤️-12 💰-8",
+                            statPreview: "🙏+18 ❤️-12 💰-8 🤝+15",
                             apply(p) {
                                 p.faith += 18; p.resilience -= 12; p.resources -= 8; p.trust += 15; p.soulsBaptized += 14; p.churchesPlanted += 1;
                                 return "兩族在河岸棄弓相擁，上游部落敞門迎福音！";
@@ -6101,7 +6101,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                         },
                         {
                             text: "🎁 先託船送鹽藥母語歌",
-                            statPreview: "🙏+12 ❤️+4 💰-12",
+                            statPreview: "🙏+12 ❤️+4 💰-12 🤝+18",
                             apply(p) {
                                 p.faith += 12; p.resilience += 4; p.resources -= 12; p.trust += 18; p.soulsBaptized += 6;
                                 return "善意化解百年猜忌，兩族相約旱季辦愛筵！";
@@ -6111,7 +6111,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                             id: "faith_check_amz_canoe",
                             isFaithCheck: true,
                             text: "🙏【信心】辦兩族河畔洗禮",
-                            statPreview: "🙏+15 ❤️+10 💰0",
+                            statPreview: "🙏+15 ❤️+10 💰0 🤝+17",
                             onSuccess(p) {
                                 p.faith += 15; p.resilience += 10; p.trust += 17; p.soulsBaptized += 18; p.churchesPlanted += 1;
                                 return "數十名宿敵戰士同在河中受洗，見證主和平！";
@@ -6276,7 +6276,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                             id: "faith_check_lev_bakery",
                             isFaithCheck: true,
                             text: "🙏【信心】邀世仇婦女同桌擘餅饒恕",
-                            statPreview: "🙏+15 ❤️+10 💰0",
+                            statPreview: "🙏+15 ❤️+10 💰0 🤝+17",
                             onSuccess(p) {
                                 p.faith += 15; p.resilience += 10; p.trust += 17; p.soulsBaptized += 16; p.churchesPlanted += 1;
                                 return "世仇婦女相擁痛哭，十架和平奇蹟臨到難民營！";
@@ -6288,7 +6288,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                         },
                         {
                             text: "🧶 辦簡易編織班減輕體力負擔",
-                            statPreview: "🙏+10 ❤️+6 💰-6",
+                            statPreview: "🙏+10 ❤️+6 💰-6 🤝+12",
                             apply(p) {
                                 p.faith += 10; p.resilience += 6; p.resources -= 6; p.trust += 12; p.soulsBaptized += 5;
                                 return "手作圍巾義賣大受歡迎，婦女編織間彼此安慰！";
@@ -6311,7 +6311,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                         },
                         {
                             text: "💻 募二手電腦教剪片語文謀生",
-                            statPreview: "🙏+10 ❤️-6 💰-14",
+                            statPreview: "🙏+10 ❤️-6 💰-14 🤝+20",
                             apply(p) {
                                 p.faith += 10; p.resilience -= 6; p.resources -= 14; p.trust += 20; p.soulsBaptized += 6;
                                 return "青年習得一技之長脫離絕望，父母感激不盡！";
@@ -6321,7 +6321,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                             id: "faith_check_lev_school",
                             isFaithCheck: true,
                             text: "🙏【信心】邀各派長老見證帳篷畢業",
-                            statPreview: "🙏+15 ❤️+10 💰0",
+                            statPreview: "🙏+15 ❤️+10 💰0 🤝+15",
                             onSuccess(p) {
                                 p.faith += 15; p.resilience += 10; p.trust += 15; p.soulsBaptized += 14; p.churchesPlanted += 1;
                                 return "畢業禮感動全營，長老公開盛讚教會是希望之光！";
@@ -6415,7 +6415,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                         },
                         {
                             text: "🌟【傾聽】同理陪伴走出心靈幽谷",
-                            statPreview: "🙏+18 ❤️+10 💰0",
+                            statPreview: "🙏+18 ❤️+10 💰0 🤝+20",
                             apply(p) {
                                 p.faith += 18; p.resilience += 10; p.trust += 20; p.soulsBaptized += 4; p.disciplesMade += 2;
                                 awardBadge("🗼", "都市牧人");
@@ -6426,7 +6426,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                             id: "faith_check_tyo_train",
                             isFaithCheck: true,
                             text: "🙏【信心】上前輕唱詩歌安慰他",
-                            statPreview: "🙏+15 ❤️+8 💰0",
+                            statPreview: "🙏+15 ❤️+8 💰0 🤝+15",
                             onSuccess(p) {
                                 p.faith += 15; p.resilience += 8; p.trust += 15; p.soulsBaptized += 6;
                                 awardBadge("🗼", "都市牧人");
@@ -6446,7 +6446,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                     options: [
                         {
                             text: "🚪 開放教會供充電熱水毛毯",
-                            statPreview: "🙏+16 ❤️-10 💰-15",
+                            statPreview: "🙏+16 ❤️-10 💰-15 🤝+17",
                             apply(p) {
                                 p.faith += 16; p.resilience -= 10; p.resources -= 15; p.trust += 17; p.soulsBaptized += 8;
                                 return "町內會長登門致謝，鄰居從此不再視教會為異類！";
@@ -6464,7 +6464,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                             id: "faith_check_tyo_quake",
                             isFaithCheck: true,
                             text: "🙏【信心】點燭光唱詩安定街坊",
-                            statPreview: "🙏+15 ❤️+10 💰0",
+                            statPreview: "🙏+15 ❤️+10 💰0 🤝+19",
                             onSuccess(p) {
                                 p.faith += 15; p.resilience += 10; p.trust += 19; p.soulsBaptized += 12; p.churchesPlanted += 1;
                                 return "詩歌撫平全街恐慌，嚴肅的町內會長亦流淚受洗！";
@@ -6493,7 +6493,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                             id: "faith_check_tyo_hikikomori",
                             isFaithCheck: true,
                             text: "🙏【信心】門外輕聲彈琴代禱呼喚",
-                            statPreview: "🙏+15 ❤️+12 💰0",
+                            statPreview: "🙏+15 ❤️+12 💰0 🤝+15",
                             onSuccess(p) {
                                 p.faith += 15; p.resilience += 12; p.trust += 15; p.soulsBaptized += 9; p.churchesPlanted += 1;
                                 return "房門奇蹟打開，青年擁父母痛哭，帶動多戶歸主！";
@@ -6505,7 +6505,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                         },
                         {
                             text: "💌 定期手寫明信片塞門縫守候",
-                            statPreview: "🙏+12 ❤️+6 💰-4",
+                            statPreview: "🙏+12 ❤️+6 💰-4 🤝+15",
                             apply(p) {
                                 p.faith += 12; p.resilience += 6; p.resources -= 4; p.trust += 15; p.soulsBaptized += 4;
                                 return "不催逼的溫柔守候融化心防，青年開始回信傾訴！";
@@ -6520,7 +6520,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                     options: [
                         {
                             text: "🍵 辦週三銀髮書法聖詩茶敘",
-                            statPreview: "🙏+14 ❤️-6 💰-8",
+                            statPreview: "🙏+14 ❤️-6 💰-8 🤝+15",
                             apply(p) {
                                 p.faith += 14; p.resilience -= 6; p.resources -= 8; p.trust += 15; p.soulsBaptized += 7;
                                 return "茶敘成為社區最暖客廳，多位獨居長輩含淚信主！";
@@ -6538,7 +6538,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                             id: "faith_check_tyo_senior",
                             isFaithCheck: true,
                             text: "🙏【信心】為退休社長辦音樂會",
-                            statPreview: "🙏+15 ❤️+10 💰0",
+                            statPreview: "🙏+15 ❤️+10 💰0 🤝+17",
                             onSuccess(p) {
                                 p.faith += 15; p.resilience += 10; p.trust += 17; p.soulsBaptized += 12; p.churchesPlanted += 1;
                                 return "社長聞歌淚崩，慨捐舊商廈一樓作福音中心！";
@@ -6640,7 +6640,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                             id: "faith_check_sib_blizzard",
                             isFaithCheck: true,
                             text: "🙏【信心】禱告朝雪原亮光前行",
-                            statPreview: "🙏+15 ❤️+10 💰0",
+                            statPreview: "🙏+15 ❤️+10 💰0 🤝+15",
                             onSuccess(p) {
                                 p.faith += 15; p.resilience += 10; p.trust += 15; p.soulsBaptized += 12; p.churchesPlanted += 1;
                                 awardBadge("❄️", "極地火種");
@@ -6679,7 +6679,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                             id: "faith_check_sib_vodka",
                             isFaithCheck: true,
                             text: "🙏【信心】進酒館為獵人按手代禱",
-                            statPreview: "🙏+15 ❤️+10 💰0",
+                            statPreview: "🙏+15 ❤️+10 💰0 🤝+15",
                             onSuccess(p) {
                                 p.faith += 15; p.resilience += 10; p.trust += 15; p.soulsBaptized += 14; p.churchesPlanted += 1;
                                 return "酒館老闆砸碎酒桶，將酒館改建為首座木禮拜堂！";
@@ -6708,7 +6708,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                             id: "faith_check_sib_river",
                             isFaithCheck: true,
                             text: "🙏【信心】頂浮冰駛往偏遠部落",
-                            statPreview: "🙏+15 ❤️+10 💰0",
+                            statPreview: "🙏+15 ❤️+10 💰0 🤝+17",
                             onSuccess(p) {
                                 p.faith += 15; p.resilience += 10; p.trust += 17; p.soulsBaptized += 16; p.churchesPlanted += 1;
                                 return "部落首領深受感動，帶領全村於融冰河畔受洗！";
@@ -6720,7 +6720,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                         },
                         {
                             text: "📻 用短波播母語福音醫療常識",
-                            statPreview: "🙏+12 ❤️+6 💰-8",
+                            statPreview: "🙏+12 ❤️+6 💰-8 🤝+14",
                             apply(p) {
                                 p.faith += 12; p.resilience += 6; p.resources -= 8; p.trust += 14; p.soulsBaptized += 6;
                                 return "電波跨越冰河，偏遠漁村每晚圍著收音機聽道！";
@@ -6735,7 +6735,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                     options: [
                         {
                             text: "⛺ 隨馴鹿隊北遷兩月邊走邊牧",
-                            statPreview: "🙏+18 ❤️-14 💰-8",
+                            statPreview: "🙏+18 ❤️-14 💰-8 🤝+17",
                             apply(p) {
                                 p.faith += 18; p.resilience -= 14; p.resources -= 8; p.trust += 17; p.soulsBaptized += 10; p.disciplesMade += 3;
                                 return "你在苔原星空下施洗，獲族人尊稱「馴鹿牧師」！";
@@ -6753,7 +6753,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                             id: "faith_check_sib_nomad",
                             isFaithCheck: true,
                             text: "🙏【信心】按立青年作帳篷執事",
-                            statPreview: "🙏+15 ❤️+10 💰0",
+                            statPreview: "🙏+15 ❤️+10 💰0 🤝+15",
                             onSuccess(p) {
                                 p.faith += 15; p.resilience += 10; p.trust += 15; p.disciplesMade += 5; p.churchesPlanted += 1;
                                 return "流動帳篷教會走到哪傳到哪，連鄰部也受吸引！";
@@ -6855,7 +6855,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                             id: "faith_check_mon_cyclone",
                             isFaithCheck: true,
                             text: "🙏【信心】率全島枯井旁求活水",
-                            statPreview: "🙏+15 ❤️+10 💰0",
+                            statPreview: "🙏+15 ❤️+10 💰0 🤝+17",
                             onSuccess(p) {
                                 p.faith += 15; p.resilience += 10; p.trust += 17; p.soulsBaptized += 18; p.churchesPlanted += 1;
                                 awardBadge("🏝️", "海島燈塔");
@@ -6894,7 +6894,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                             id: "faith_check_mon_caste",
                             isFaithCheck: true,
                             text: "🙏【信心】辦愛筵邀貴族貧民同席",
-                            statPreview: "🙏+15 ❤️+8 💰-6",
+                            statPreview: "🙏+15 ❤️+8 💰-6 🤝+17",
                             onSuccess(p) {
                                 p.faith += 15; p.resilience += 8; p.resources -= 6; p.trust += 17; p.soulsBaptized += 16; p.disciplesMade += 5;
                                 return "種姓高牆倒塌，貴族長老為貧童洗腳震撼全島！";
@@ -6923,7 +6923,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                             id: "faith_check_mon_divers",
                             isFaithCheck: true,
                             text: "🙏【信心】代禱醫治並談廢高利貸",
-                            statPreview: "🙏+15 ❤️+10 💰0",
+                            statPreview: "🙏+15 ❤️+10 💰0 🤝+17",
                             onSuccess(p) {
                                 p.faith += 15; p.resilience += 10; p.trust += 17; p.soulsBaptized += 18; p.churchesPlanted += 1;
                                 return "青年奇蹟康復！船東敬畏撕毀借據更捐地建堂！";
@@ -6935,7 +6935,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                         },
                         {
                             text: "🏥 邀醫療短宣來島減壓義診",
-                            statPreview: "🙏+12 ❤️+6 💰-10",
+                            statPreview: "🙏+12 ❤️+6 💰-10 🤝+18",
                             apply(p) {
                                 p.faith += 12; p.resilience += 6; p.resources -= 10; p.trust += 18; p.soulsBaptized += 7;
                                 return "義診救活多位採珠夫，全島漁民對教會滿懷感恩！";
@@ -6950,7 +6950,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                     options: [
                         {
                             text: "🧱 與島民一起拌水泥砌磚建堂",
-                            statPreview: "🙏+16 ❤️-12 💰-10",
+                            statPreview: "🙏+16 ❤️-12 💰-10 🤝+15",
                             apply(p) {
                                 p.faith += 16; p.resilience -= 12; p.resources -= 10; p.trust += 15; p.churchesPlanted += 1; p.soulsBaptized += 10;
                                 return "汗水砌成防風禮拜堂，成為海島最堅固的避難所！";
@@ -6968,7 +6968,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                             id: "faith_check_mon_chapel",
                             isFaithCheck: true,
                             text: "🙏【信心】邀鄰島跨海同慶落成",
-                            statPreview: "🙏+15 ❤️+10 💰0",
+                            statPreview: "🙏+15 ❤️+10 💰0 🤝+17",
                             onSuccess(p) {
                                 p.faith += 15; p.resilience += 10; p.trust += 17; p.soulsBaptized += 15; p.churchesPlanted += 1;
                                 return "三鄰島村長跨海觀禮，主動邀你前去開堂！";
@@ -7410,9 +7410,9 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                     {
                         isCompromise: true,
                         text: "🏃 餘震不斷，隨車隊撤往省城",
-                        statPreview: "❤️-8 💰-12 🙏-12 🤝-14",
+                        statPreview: "❤️+6 💰+4 🙏-12 🤝-14",
                         apply(p) {
-                            p.resilience -= 8; p.resources -= 12; p.faith -= 12; p.trust -= 14;
+                            p.resilience += 6; p.resources += 4; p.faith -= 12; p.trust -= 14;
                             return "雖保住性命物資，回望滿目瘡痍卻心如刀割。";
                         }
                     }
@@ -7427,18 +7427,18 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 options: [
                     {
                         text: "🙏 向母會坦承虧損，從零重建",
-                        statPreview: "💰-26 🤝-14 🙏+12 ❤️-10",
+                        statPreview: "💰-26 🤝+6 🙏+12 ❤️-10",
                         apply(p) {
-                            p.resources -= 26; p.trust -= 14; p.faith += 12; p.resilience -= 10;
+                            p.resources -= 26; p.trust += 6; p.faith += 12; p.resilience -= 10;
                             return "積蓄一夕歸零，誠實與寬恕卻叫同工緊緊相擁。";
                         }
                     },
                     {
-                        text: "⚖️ 報警追查，奔走借貸度日",
-                        statPreview: "💰-18 ❤️-18 🤝-12 🙏-4",
+                        text: "⚖️ 報警追查，奔走追回部分款項",
+                        statPreview: "💰+6 ❤️-14 🤝-10 🙏-4",
                         apply(p) {
-                            p.resources -= 18; p.resilience -= 18; p.trust -= 12; p.faith -= 4;
-                            return "奔波數月僅追回微款，你心力交瘁且流言四起。";
+                            p.resources += 6; p.resilience -= 14; p.trust -= 10; p.faith -= 4;
+                            return "奔波數月追回部分款項，卻心力交瘁且流言四起。";
                         }
                     },
                     {
@@ -7521,9 +7521,9 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                     {
                         isCompromise: true,
                         text: "🏃 連夜收拾殘物，轉移鄰鎮",
-                        statPreview: "💰-14 ❤️-8 🤝-18 🙏-12",
+                        statPreview: "❤️+6 💰-10 🤝-18 🙏-12",
                         apply(p) {
-                            p.resources -= 14; p.resilience -= 8; p.trust -= 18; p.faith -= 12;
+                            p.resilience += 6; p.resources -= 10; p.trust -= 18; p.faith -= 12;
                             return "雖避過更大衝突，留守會友卻陷入迷茫不安。";
                         }
                     }
@@ -7556,9 +7556,9 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                     {
                         isCompromise: true,
                         text: "🚪 緊閉大門自隔，暫停探訪",
-                        statPreview: "❤️-6 💰-10 🤝-20 🙏-14",
+                        statPreview: "❤️+8 💰-8 🤝-20 🙏-14",
                         apply(p) {
-                            p.resilience -= 6; p.resources -= 10; p.trust -= 20; p.faith -= 14;
+                            p.resilience += 8; p.resources -= 8; p.trust -= 20; p.faith -= 14;
                             return "你平安渡過疫症，村民卻從此對你關上心門。";
                         }
                     }
@@ -7602,9 +7602,9 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                     {
                         isCompromise: true,
                         text: "🥀 恐懼中簽悔過書撿回一命",
-                        statPreview: "❤️-12 🙏-28 🤝-22 上限-8",
+                        statPreview: "❤️+6 🙏-28 🤝-22 上限-8",
                         apply(p) {
-                            p.resilience -= 12; p.faith -= 28; p.trust -= 22;
+                            p.resilience += 6; p.faith -= 28; p.trust -= 22;
                             if (!p.capBonus) p.capBonus = { faith: 0, resilience: 0, trust: 0, resources: 0 };
                             p.capBonus.faith = Math.max(-16, (p.capBonus.faith || 0) - 8);
                             return "撿回一命逃離現場，深夜卻像彼得般痛哭失聲。";
@@ -7649,9 +7649,9 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                     {
                         isCompromise: true,
                         text: "🪵 巨浪沖開，獨自抓浮木保命",
-                        statPreview: "❤️-16 🙏-26 🤝-24 上限-8",
+                        statPreview: "❤️+6 🙏-26 🤝-24 上限-8",
                         apply(p) {
-                            p.resilience -= 16; p.faith -= 26; p.trust -= 24;
+                            p.resilience += 6; p.faith -= 26; p.trust -= 24;
                             if (!p.capBonus) p.capBonus = { faith: 0, resilience: 0, trust: 0, resources: 0 };
                             p.capBonus.faith = Math.max(-16, (p.capBonus.faith || 0) - 8);
                             return "你雖撿回性命，那夜風雨聲卻成了終生陰影。";
@@ -7696,9 +7696,9 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                     {
                         isCompromise: true,
                         text: "🏃 假意交出聖經，趁夜逃離",
-                        statPreview: "❤️-10 🙏-30 🤝-22 上限-8",
+                        statPreview: "❤️+6 🙏-30 🤝-22 上限-8",
                         apply(p) {
-                            p.resilience -= 10; p.faith -= 30; p.trust -= 22;
+                            p.resilience += 6; p.faith -= 30; p.trust -= 22;
                             if (!p.capBonus) p.capBonus = { faith: 0, resilience: 0, trust: 0, resources: 0 };
                             p.capBonus.faith = Math.max(-16, (p.capBonus.faith || 0) - 8);
                             return "你連夜逃出保命，卻在深切愧疚中靈命重創。";
@@ -7716,7 +7716,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 options: [
                     {
                         text: "💍 工場民族婚禮（變2人）",
-                        statPreview: "🙏+12 ❤️+18 💰-8",
+                        statPreview: "🙏+12 ❤️+18 💰-8 🤝+12",
                         apply(p) {
                             const spouseLabel = p.gender === 'male' ? '太太' : '先生';
                             p.marital = { ...MARITAL_STATUSES.find(m => m.id === 'couple'), name: `夫妻(與${spouseLabel})` };
@@ -7728,7 +7728,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                     },
                     {
                         text: "💑 牧者見證成婚（變2人）",
-                        statPreview: "🙏+10 ❤️+16 💰-4",
+                        statPreview: "🙏+10 ❤️+16 💰-4 🤝+10",
                         apply(p) {
                             const spouseLabel = p.gender === 'male' ? '太太' : '先生';
                             p.marital = { ...MARITAL_STATUSES.find(m => m.id === 'couple'), name: `夫妻(與${spouseLabel})` };
@@ -7755,7 +7755,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 options: [
                     {
                         text: "🏥 留當地醫院生產，與民同喜",
-                        statPreview: "🙏+16 ❤️-8 💰-10",
+                        statPreview: "🙏+16 ❤️-8 💰-10 🤝+15",
                         apply(p) {
                             p.marital = { ...MARITAL_STATUSES.find(m => m.id === 'family') }; p.babyTurnsElapsed = 0;
                             p.faith += 16; p.resilience -= 8; p.resources -= 10; p.trust += 15; p.soulsBaptized += 8;
@@ -7765,7 +7765,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                     },
                     {
                         text: "✈️ 回母國待產，滿月返工場",
-                        statPreview: "🙏+10 ❤️+12 💰-18",
+                        statPreview: "🙏+10 ❤️+12 💰-18 🤝+12",
                         apply(p) {
                             p.marital = { ...MARITAL_STATUSES.find(m => m.id === 'family') }; p.babyTurnsElapsed = 0;
                             p.faith += 10; p.resilience += 12; p.resources -= 18; p.trust += 12;
@@ -7775,7 +7775,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                     },
                     {
                         text: "👩‍⚕️ 請母會醫護短宣隊陪產",
-                        statPreview: "🙏+14 ❤️+8 💰-12",
+                        statPreview: "🙏+14 ❤️+8 💰-12 🤝+18",
                         apply(p) {
                             p.marital = { ...MARITAL_STATUSES.find(m => m.id === 'family') }; p.babyTurnsElapsed = 0;
                             p.faith += 14; p.resilience += 8; p.resources -= 12; p.trust += 18; p.soulsBaptized += 5;
@@ -7792,7 +7792,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 options: [
                     {
                         text: "🏠 夫妻親自在家自學同行",
-                        statPreview: "🙏+14 ❤️-12 💰-6",
+                        statPreview: "🙏+14 ❤️-12 💰-6 🤝+15",
                         apply(p) {
                             p.faith += 14; p.resilience -= 12; p.resources -= 6; p.trust += 15; p.disciplesMade += 2;
                             awardBadge("🎒", "培育下一代");
@@ -7810,7 +7810,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                     },
                     {
                         text: "👧 讀村校，週末補中文聖經",
-                        statPreview: "🙏+12 ❤️+6 💰-4",
+                        statPreview: "🙏+12 ❤️+6 💰-4 🤝+15",
                         apply(p) {
                             p.faith += 12; p.resilience += 6; p.resources -= 4; p.trust += 15; p.soulsBaptized += 10;
                             awardBadge("🎒", "培育下一代");
@@ -9617,7 +9617,11 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                         : (info.rate >= 62
                             ? '有把握'
                             : ((player && player.isObedientCalling && opt.isFaithCheck) ? '🕊️憑信心' : '憑信心'))));
-            const trendHtml = formatDirBStatTrend(opt.statPreview);
+            const trendHtml = opt.isMartyrChoice
+                ? `<span style="color:#9A6826;font-weight:800;">🕯️ 至死忠心 · 直達殉道結局</span>`
+                : (opt.isMartyrRiskChoice
+                    ? `<span style="color:#2C5E4E;font-weight:800;">🕊️ 憑信仰望 · 奇蹟脫險或殉道見證</span>`
+                    : formatDirBStatTrend(opt.statPreview));
             const cleanOptText = (opt.text || '').replace(/^[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]+\s*/u, '');
 
             return `
@@ -9806,6 +9810,10 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                     player.status = 'MARTYRDOM';
                     player.evacuationType = 'MARTYRDOM';
                     awardBadge("🕯️", "至死忠心");
+                    window.lastOutcomeStatus = 'crit';
+                    window.lastChoiceReaction = 'joy_fruit';
+                    window.lastOutcomeBonusTags = [];
+                    window.lastStatDeltaHtml = buildStatDeltaHtml(before, player, false, 100, true, true);
                     showOutcomeModal(
                         "🕯️ 至死忠心 · 殉道見證",
                         outcome + " 你的生命停留在 " + player.age + " 歲，但你所撒下的種子正在這片土地發芽生長。",
@@ -9935,6 +9943,14 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
             playFx('pixel_powerup');
             player.prayerLetterCooldown = 3;
             player.hasSentPrayerLetter = true;
+            const before = {
+                faith: player.faith,
+                resilience: player.resilience,
+                resources: player.resources,
+                trust: player.trust,
+                souls: player.soulsBaptized,
+                disciples: player.disciplesMade
+            };
             let title = '';
             let outcome = '';
 
@@ -9967,6 +9983,10 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
             if (modal) modal.remove();
             window.lastOutcomeStatus = 'success';
             window.lastOutcomeRate = 100;
+            window.lastOutcomeBonusTags = [];
+            window.lastChoiceReaction = 'joy_fruit';
+            const freshDeltaHtml = buildStatDeltaHtml(before, player, false, 100, true, false);
+            window.lastStatDeltaHtml = freshDeltaHtml || `<span class="inline-block px-3 py-1 rounded-full text-sm font-black bg-[#EEF6F4] text-[#2C5E4E] border border-[#C3DDD7]">數值已滿載（達目前上限）</span>`;
             showOutcomeModal(title, outcome, "繼續服事 ➜", () => {
                 renderDashboardView();
             }, 'field', '');
@@ -10075,6 +10095,9 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 playFx('tap');
                 window.lastOutcomeStatus = null;
                 window.lastOutcomeRate = null;
+                window.lastStatDeltaHtml = '';
+                window.lastOutcomeBonusTags = [];
+                window.lastChoiceReaction = null;
                 modal.remove();
                 if (onConfirm) onConfirm();
             };
@@ -10298,10 +10321,10 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
             } else {
                 const curAge = parseInt(window.selectedAge || 30);
                 const tiers = [
-                    { age: 25, label: '青年熱血', range: '22–28歲', hint: formatTrendTextHtml('健康↑ · 體力充沛') },
-                    { age: 32, label: '壯年均衡', range: '29–39歲', hint: formatTrendTextHtml('健康↑ · 人際↑') },
-                    { age: 44, label: '中年沉穩', range: '40–49歲', hint: formatTrendTextHtml('靈命↑ · 資源↑') },
-                    { age: 54, label: '熟齡委身', range: '50–60歲', hint: formatTrendTextHtml('靈命↑↑ · 銀髮拄杖') }
+                    { age: 25, label: '青年熱血', range: '22–28歲', hint: formatTrendTextHtml('健康↑ · 資源↓') },
+                    { age: 32, label: '壯年均衡', range: '29–39歲', hint: formatTrendTextHtml('健康↑ · 人際↑ · 均衡') },
+                    { age: 44, label: '中年沉穩', range: '40–49歲', hint: formatTrendTextHtml('靈命↑ · 資源↑ · 健康↓') },
+                    { age: 54, label: '熟齡委身', range: '50–60歲', hint: formatTrendTextHtml('靈命↑ · 資源↑ · 健康↓') }
                 ];
                 const activeIdx = curAge <= 28 ? 0 : (curAge <= 39 ? 1 : (curAge <= 49 ? 2 : 3));
                 panel.innerHTML = `
@@ -12182,7 +12205,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                     tabLabel: "📖 巡迴講道",
                     title: `登台證道 · 挑旺【${fieldName}】代禱網`,
                     desc: `走訪教會分享工場見證，堅固跨堂會代禱守望。`,
-                    previewTag: "靈命↑↑ · 健康↑ · 人際↑ · 重置代禱信",
+                    previewTag: "靈命↑↑ · 健康↑↑ · 資源↑ · 人際↑ · 重置代禱信",
                     applyChoice(p) {
                         p.capBonus = p.capBonus || { faith: 0, resilience: 0, trust: 0, resources: 0 };
                         p.capBonus.faith = Math.min(18, (p.capBonus.faith || 0) + 3);
@@ -12196,7 +12219,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                     tabLabel: "🎒 籌募補給",
                     title: "異象籌募 · 充實經費重整行囊",
                     desc: `擺攤分享事工藍圖，充實經費並補齊隨身行囊。`,
-                    previewTag: "資源↑↑ · 健康↑ · 補滿已用行囊",
+                    previewTag: "資源↑↑ · 健康↑ · 靈命↑ · 補滿已用行囊",
                     applyChoice(p) {
                         p.resources += 28; p.resilience += 12; p.faith += 6;
                         let itemBonusNote = '';
