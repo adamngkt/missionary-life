@@ -2158,15 +2158,12 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 </span>
                 <h1 class="serif-font font-black text-[15px] sm:text-lg tracking-wide text-[#221B15] whitespace-nowrap">宣教人生</h1>
             </div>
-            <div class="flex items-center gap-1 flex-shrink-0">
-                <button onclick="openHowToPlayModal()" class="hdr-pill-btn rounded-xl bg-white hover:bg-[#FBF9F4] border border-[#E6DEC8] text-[#5F5347] transition font-bold whitespace-nowrap" title="玩法說明">玩法</button>
-                <button id="btn-journal" onclick="openJournalModal()" class="hidden hdr-pill-btn rounded-xl bg-white hover:bg-[#FBF9F4] border border-[#E6DEC8] text-[#5F5347] transition items-center font-bold whitespace-nowrap">足跡</button>
-                <button onclick="openMissionaryEncyclopediaModal()" class="hdr-pill-btn rounded-xl bg-[#FBF4E7] hover:bg-[#F5E8D0] border border-[#EBD6B1] text-[#8E5F24] transition font-bold whitespace-nowrap">圖鑑</button>
-                <button onclick="toggleHallOfFame()" class="hdr-pill-btn rounded-xl bg-white hover:bg-[#FBF9F4] border border-[#E6DEC8] text-[#5F5347] transition font-bold whitespace-nowrap">紀錄</button>
+            <div class="flex items-center gap-1.5 flex-shrink-0">
                 <button id="btn-font-size" onclick="toggleElderLargeFont()" class="hdr-pill-btn rounded-xl bg-white hover:bg-[#FBF9F4] border border-[#E6DEC8] text-[#5F5347] transition font-bold whitespace-nowrap" title="切換特大字體">大字</button>
                 <button id="btn-sound" onclick="toggleAudio()" class="w-7 h-7 rounded-xl bg-white hover:bg-[#FBF9F4] border border-[#E6DEC8] text-[#5F5347] flex items-center justify-center text-xs transition flex-shrink-0" title="切換音效">
                     <span id="sound-icon">🔊</span>
                 </button>
+                <button id="btn-hdr-menu" onclick="openHeaderMenuDrawer()" class="w-7 h-7 rounded-xl bg-white hover:bg-[#FBF9F4] border border-[#E6DEC8] text-[#5F5347] flex items-center justify-center text-sm font-black transition flex-shrink-0" title="更多選單" aria-label="開啟選單">☰</button>
             </div>
         </header>
 
@@ -5251,7 +5248,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 name: "東京大都會",
                 regionTag: "孤獨職場",
                 contextNote: "高壓都市",
-                upgStat: "未信 99.2%",
+                upgStat: "UPG 99.2%",
                 strainCost: 2,
                 resourceCost: 4,
                 trustPenalty: 0.85,
@@ -9147,11 +9144,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
             const lowR = r <= Math.max(16, Math.round(caps.resources * 0.28));
             return `
                 <div class="dirb-stats-wrap">
-                    <div class="dirb-cap-bar">
-                        <span class="dirb-cap-stage"><span class="dirb-cap-dot"></span><span>${caps.stage}上限 · 隨年資與抉擇變動</span></span>
-                        <button type="button" onclick="openCapInfoModal()" class="dirb-cap-info-btn">上限說明 ⓘ</button>
-                    </div>
-                    <section class="dirb-stats-strip" aria-label="四維能力（${caps.stage}上限）" title="${caps.stage}上限：靈命${caps.faith}／健康${caps.resilience}／人際${caps.trust}／資源${caps.resources}">
+                    <section class="dirb-stats-strip cursor-pointer" onclick="openCapInfoModal()" aria-label="四維能力（${caps.stage}上限，輕觸查看說明）" title="${caps.stage}上限：靈命${caps.faith}／健康${caps.resilience}／人際${caps.trust}／資源${caps.resources}（點擊查看說明）">
                         <div class="dirb-stat-cell">
                             <div class="dirb-stat-head">
                                 <span class="dirb-stat-label">
@@ -9211,6 +9204,96 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 parts.push(`${label} ${num > 0 ? '+' + num : num}`);
             }
             return parts.join(' · ');
+        }
+
+        // 極簡動向符號（隱藏具體加減數字，以直覺箭頭呈現方向與幅度）
+        function formatDirBStatTrend(statPreviewStr) {
+            if (!statPreviewStr) return '';
+            const iconMap = { '🙏': '🙏', '🛡️': '🙏', '❤️': '❤️', '⚡': '❤️', '🤝': '🤝', '🗣️': '🤝', '💰': '💰' };
+            const totals = {};
+            const order = [];
+            const re = /([^\d+\-\s]+)([+-]?\d+)/g;
+            let m;
+            while ((m = re.exec(statPreviewStr)) !== null) {
+                const num = parseInt(m[2]) || 0;
+                if (num === 0) continue;
+                const key = iconMap[m[1].trim()] || m[1].trim();
+                if (!(key in totals)) {
+                    totals[key] = 0;
+                    order.push(key);
+                }
+                totals[key] += num;
+            }
+            const chips = [];
+            for (const key of order) {
+                const val = totals[key];
+                if (!val) continue;
+                const arrow = val >= 14 ? '↑↑' : (val > 0 ? '↑' : (val <= -14 ? '↓↓' : '↓'));
+                const col = val > 0 ? '#2C5E4E' : '#B85A52';
+                chips.push(`<span style="color:${col}; font-weight:800;">${key}${arrow}</span>`);
+            }
+            return chips.join('<span style="color:#C9BCAE; margin:0 4px;">·</span>');
+        }
+
+        function closeHeaderMenuDrawer() {
+            const d = document.getElementById('header-menu-drawer');
+            if (d) d.remove();
+        }
+
+        function openHeaderMenuDrawer() {
+            playFx('tap');
+            closeHeaderMenuDrawer();
+            const hasActivePlayer = Boolean(player && player.field);
+            const unlockedCount = (typeof getUnlockedMissionaryIds === 'function') ? getUnlockedMissionaryIds().length : 0;
+            const drawer = document.createElement('div');
+            drawer.id = 'header-menu-drawer';
+            drawer.className = 'dirb-drawer-backdrop';
+            drawer.onclick = (e) => { if (e.target === drawer) closeHeaderMenuDrawer(); };
+            drawer.innerHTML = `
+                <div class="dirb-drawer-sheet">
+                    <div class="w-9 h-1 rounded-full bg-[#D5C8B0] mx-auto mb-3"></div>
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="serif-font text-base font-black text-[#221B15]">手札選單</h3>
+                        <button type="button" onclick="closeHeaderMenuDrawer()" class="text-xs font-bold text-[#8F8275] px-2 py-1">收起</button>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" onclick="closeHeaderMenuDrawer(); openMissionaryEncyclopediaModal();"
+                            class="text-left p-3 rounded-2xl bg-white border border-b-2 transition"
+                            style="background:#FBF4E7; border-color:#E5D1AC; border-bottom-color:#D2B480;">
+                            <div class="text-sm font-black" style="color:#8E5F24;">📚 宣教士圖鑑</div>
+                            <div class="text-xs font-bold mt-0.5" style="color:#7A6243; font-size:11px;">已共鳴 ${unlockedCount} / 22 位</div>
+                        </button>
+                        <button type="button" onclick="closeHeaderMenuDrawer(); toggleHallOfFame();"
+                            class="text-left p-3 rounded-2xl bg-white border border-b-2 transition"
+                            style="border-color:#E6DEC8; border-bottom-color:#D5C8B0;">
+                            <div class="text-sm font-black text-[#221B15]">🏆 歷屆紀錄</div>
+                            <div class="text-xs font-bold mt-0.5" style="color:#8F8275; font-size:11px;">查看過往生涯</div>
+                        </button>
+                        <button type="button" onclick="closeHeaderMenuDrawer(); openHowToPlayModal();"
+                            class="text-left p-3 rounded-2xl bg-white border border-b-2 transition"
+                            style="border-color:#E6DEC8; border-bottom-color:#D5C8B0;">
+                            <div class="text-sm font-black text-[#221B15]">📖 玩法說明</div>
+                            <div class="text-xs font-bold mt-0.5" style="color:#8F8275; font-size:11px;">機制與四維簡介</div>
+                        </button>
+                        ${hasActivePlayer ? `
+                            <button type="button" onclick="closeHeaderMenuDrawer(); openCapInfoModal();"
+                                class="text-left p-3 rounded-2xl bg-white border border-b-2 transition"
+                                style="border-color:#E6DEC8; border-bottom-color:#D5C8B0;">
+                                <div class="text-sm font-black text-[#221B15]">ℹ️ 動態上限</div>
+                                <div class="text-xs font-bold mt-0.5" style="color:#8F8275; font-size:11px;">查看目前上限明細</div>
+                            </button>
+                        ` : `
+                            <button type="button" onclick="closeHeaderMenuDrawer(); toggleElderLargeFont();"
+                                class="text-left p-3 rounded-2xl bg-white border border-b-2 transition"
+                                style="border-color:#E6DEC8; border-bottom-color:#D5C8B0;">
+                                <div class="text-sm font-black text-[#221B15]">👓 ${isElderLargeFont ? '切回標準字' : '開啟特大字'}</div>
+                                <div class="text-xs font-bold mt-0.5" style="color:#8F8275; font-size:11px;">長輩友善閱讀</div>
+                            </button>
+                        `}
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(drawer);
         }
 
         function openSupportDrawer() {
@@ -9331,15 +9414,21 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
             const btnMod = info.isCompromise ? 'is-compromise' : (opt.isFaithCheck ? 'is-faith' : '');
             const badgeLabel = info.isCompromise
                 ? '捷徑 100%'
-                : (info.rate === 100 ? '必成' : `${info.rate}%`);
-            const cleanSub = formatDirBStatSub(opt.statPreview);
+                : (info.rate === 100
+                    ? '穩妥'
+                    : (info.rate >= 78
+                        ? '把握高'
+                        : (info.rate >= 62
+                            ? '有把握'
+                            : ((player && player.isObedientCalling && opt.isFaithCheck) ? '🕊️憑信心' : '憑信心'))));
+            const trendHtml = formatDirBStatTrend(opt.statPreview);
             const cleanOptText = (opt.text || '').replace(/^[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]+\s*/u, '');
 
             return `
                 <button onclick="resolveOptionWithRoll(${idx}, '${stageContext}')" class="dirb-opt-btn ${btnMod}">
                     <div class="flex flex-col gap-0.5 min-w-0 flex-1">
                         <span class="text-[14.5px] sm:text-[15px] font-bold text-[#221B15] leading-snug">${cleanOptText || opt.text}</span>
-                        ${cleanSub ? `<span class="text-[11px] font-medium text-[#96897B] truncate">${cleanSub}</span>` : ''}
+                        ${trendHtml ? `<span class="text-[11px] font-bold truncate" style="letter-spacing:0.02em;">${trendHtml}</span>` : ''}
                     </div>
                     <span class="dirb-rate ${rateCls}">${badgeLabel}</span>
                 </button>
@@ -9380,15 +9469,16 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
             };
 
             let outcome = '';
+            const bonusTags = [];
             if (!player.capBonus) player.capBonus = { faith: 0, resilience: 0, trust: 0, resources: 0 };
             if (isSuccess) {
                 outcome = (typeof opt.onSuccess === 'function') ? opt.onSuccess(player) : opt.apply(player);
                 if (isCompromise) {
                     player.capBonus.faith = Math.max(-12, (player.capBonus.faith || 0) - 3);
-                    outcome = `${outcome}（靈命上限暫降 3）`;
+                    bonusTags.push({ label: '靈命上限-3', neg: true });
                 } else if (opt.isFaithCheck) {
                     player.capBonus.faith = Math.min(18, (player.capBonus.faith || 0) + 3);
-                    outcome = `【✨ 信心突破 · 靈命上限+3】` + outcome;
+                    bonusTags.push({ label: '✨ 信心突破 · 靈命上限+3', neg: false });
                 }
                 if (isCrit) {
                     player.faith += 4;
@@ -9396,7 +9486,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                     player.resources += 4;
                     player.capBonus.faith = Math.min(18, (player.capBonus.faith || 0) + 2);
                     player.capBonus.trust = Math.min(18, (player.capBonus.trust || 0) + 2);
-                    outcome = `【🌟 恩上加恩（四維增長 · 靈命與人際上限+2）】` + outcome;
+                    bonusTags.push({ label: '🌟 恩上加恩 · 上限+2', neg: false });
                 }
                 // 修正 Bug：若玩家使用「🔥傾囊選項 (isBurnOption)」剛好把韌性或資源花到 0，保留至少 1 點生命餘暉，避免被誤判為晚年崩潰 Game Over！
                 if (opt.isBurnOption && (stageContext === 'post_field' || stageContext === 'stay_field')) {
@@ -9411,6 +9501,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
             clampStats(player);
             window.lastOutcomeStatus = isCompromise ? 'compromise' : (isCrit ? 'crit' : (isSuccess ? 'success' : 'fail'));
             window.lastOutcomeRate = isCompromise ? null : info.rate;
+            window.lastOutcomeBonusTags = bonusTags;
             window.lastStatDeltaHtml = buildStatDeltaHtml(before, player, !isSuccess || isCompromise, info.rate, isSuccess && !isCompromise, isCrit);
             window.lastChoiceReaction = (isSuccess && !isCompromise) ? 'joy_fruit' : 'compromise_sad';
 
@@ -9436,6 +9527,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 };
 
                 const deltaList = [];
+                bonusTags.forEach(bt => deltaList.push(bt));
                 const df = player.faith - before.faith;
                 const dr = player.resilience - before.resilience;
                 const dt = player.trust - before.trust;
@@ -9539,6 +9631,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
 
                 // 直接在上帝視角 RPG 舞台飄字 + 下方故事卡行內顯示結果（不遮擋像素世界）
                 const deltaList = [];
+                bonusTags.forEach(bt => deltaList.push(bt));
                 const df = player.faith - before.faith;
                 const dr = player.resilience - before.resilience;
                 const dt = player.trust - before.trust;
@@ -9761,6 +9854,12 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                     ${unlockedBadge ? `
                         <div class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#FBF4E7] border border-[#D4B06A] text-[#8E5F24] text-xs font-black">
                             <span>🏅 新徽章：${unlockedBadge.icon} ${unlockedBadge.title}</span>
+                        </div>
+                    ` : ''}
+
+                    ${(window.lastOutcomeBonusTags && window.lastOutcomeBonusTags.length > 0) ? `
+                        <div class="flex items-center justify-center flex-wrap gap-1.5">
+                            ${window.lastOutcomeBonusTags.map(bt => `<span class="px-2.5 py-0.5 rounded-full text-xs font-black border" style="${bt.neg ? 'background:#FDF3F1; color:#9A413A; border-color:#E5BFB9;' : 'background:#FBF4E7; color:#8E5F24; border-color:#DFC48F;'}">${bt.label}</span>`).join('')}
                         </div>
                     ` : ''}
 
@@ -10852,8 +10951,8 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 if (!canvas) { preStreetRafId = null; return; }
                 preStreetTick++;
                 if (window.preFieldPhase === 'WALKING') {
-                    preStreetScrollY += 1.25;
-                    preWalkProgress = Math.min(100, preWalkProgress + 1.65);
+                    preStreetScrollY += 1.65;
+                    preWalkProgress = Math.min(100, preWalkProgress + 3.7);
                     const bar = document.getElementById('pre-walk-fill');
                     if (bar) bar.style.width = `${Math.round(preWalkProgress)}%`;
                     if (preWalkProgress >= 100) {
@@ -11120,10 +11219,6 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                         desc: player.isObedientCalling ? `順服聖靈呼召踏上工場（靈命上限+4 · 信心+8% · 恩典保守）。` : `踏上【${player.field.name}】展開跨文化服事。`
                     });
                     advanceToNextStage(true);
-                    if (!window.hasSeenQuickGuide) {
-                        window.hasSeenQuickGuide = true;
-                        openHowToPlayModal();
-                    }
                 } else {
                     if (!isSameField) {
                         const prevFieldId = prevFieldObj ? prevFieldObj.id : '';
@@ -12976,8 +13071,8 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 }
                 fieldRpgTick++;
                 if (window.fieldRpgPhase === 'WALKING') {
-                    fieldRpgScrollY += 1.05;
-                    fieldRpgWalkProgress = Math.min(100, fieldRpgWalkProgress + 1.65);
+                    fieldRpgScrollY += 1.5;
+                    fieldRpgWalkProgress = Math.min(100, fieldRpgWalkProgress + 3.7);
                     const bar = document.getElementById('field-rpg-walk-fill');
                     if (bar) bar.style.width = `${Math.round(fieldRpgWalkProgress)}%`;
                     if (fieldRpgWalkProgress >= 100) {
@@ -13059,6 +13154,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
 
             const isCrisis = !!(currentYearEvent && currentYearEvent.isRareCrisis);
             const isMartyr = !!(currentYearEvent && currentYearEvent.isMartyrdomEvent);
+            const isEcho = !!(currentYearEvent && currentYearEvent.id && currentYearEvent.id.startsWith('echo_'));
             return `
                 <div class="dirb-fade-in ${isCrisis ? 'crisis-shake' : ''}">
                     ${isCrisis ? `
@@ -13066,12 +13162,11 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                             <span>⚠ ${currentYearEvent.crisisTag || '極稀有突發事件'}</span>
                             <span>第 ${player.yearOnField} 年</span>
                         </div>
-                    ` : `
+                    ` : (isEcho ? `
                         <div class="flex items-center justify-between mb-1">
-                            <span class="text-[11px] font-bold tracking-widest text-[#B07A35]">${currentYearEvent.id.startsWith('echo_') ? '！ 因果回響 · 收割時刻' : `！ 路口遭遇 · ${player.field.name}`}</span>
-                            <span class="text-[11px] font-medium text-[#96897B]">第 ${player.yearOnField} 年</span>
+                            <span class="text-[11px] font-bold tracking-widest text-[#B07A35]">✉️ 因果回響 · 收割時刻</span>
                         </div>
-                    `}
+                    ` : '')}
                     <h3 class="serif-font text-xl font-black ${isCrisis ? 'text-[#8C1D18]' : 'text-[#221B15]'} leading-snug mb-1.5">${cleanTitle || currentYearEvent.title}</h3>
                     <p class="text-sm ${isCrisis ? 'text-[#4A201D] font-bold' : 'text-[#5F5347] font-medium'} leading-relaxed">${currentYearEvent.desc}</p>
                 </div>
@@ -13187,6 +13282,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                         const canSendPrayer = (player.prayerLetterCooldown || 0) === 0;
                         const showRescue = lowList.length > 0 && totalSupportCount > 0;
                         const showPrayerBanner = canSendPrayer && (lowList.length > 0 || (!player.hasSentPrayerLetter && player.yearOnField >= 2 && player.yearOnField <= 4));
+                        const showRescueTip = showRescue && !showPrayerBanner;
                         const originLabel = (player.origin && player.origin.name) ? player.origin.name : '母會';
                         return `
                     ${showPrayerBanner ? `
@@ -13200,7 +13296,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                     ` : ''}
                     <nav class="dirb-dock relative">
                         <button onclick="openSupportDrawer()" class="dirb-dock-btn relative ${showRescue ? 'needs-rescue' : ''}">
-                            ${showRescue ? `<span class="dirb-rescue-tip">${lowList.join('／')}偏低 · ${canSendPrayer ? '可用代禱信／補給' : '建議使用補給'}</span>` : ''}
+                            ${showRescueTip ? `<span class="dirb-rescue-tip">${lowList.join('／')}偏低 · 建議使用補給</span>` : ''}
                             <svg width="13" height="13" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="5" y="2" width="6" height="2" fill="${showRescue ? '#9A413A' : '#5F5347'}"/><rect x="2" y="4" width="12" height="10" fill="${showRescue ? '#B85A52' : '#B07A35'}"/><rect x="4" y="6" width="8" height="3" fill="#F9F6F0"/></svg>
                             <span>${showRescue ? '急需補給' : '行囊與支援'}</span>
                             ${totalSupportCount > 0 ? `<span class="dirb-dock-badge">${totalSupportCount}</span>` : ''}
@@ -13629,7 +13725,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 maritals: ["single", "couple"],
                 endings: ["RETIRED_GRAIN_OF_WHEAT", "STAY_FOR_LIFE"],
                 badges: ["山寨之友", "造字先鋒", "聖經譯者", "希望農夫"],
-                quote: "「持久的代禱，能成就跨越山嶺的神蹟。」",
+                quote: "「穩固持久的宣教工作，是在膝蓋上完成的。」",
                 url: "https://www.bdcconline.net/zh-hant/stories/fraser-james-outram"
             },
             {
@@ -13655,7 +13751,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 maritals: ["couple", "family"],
                 endings: ["RETIRED_GRAIN_OF_WHEAT", "RETURNED_MENTOR"],
                 badges: ["順服呼召", "跨國開荒者", "至死忠心", "點火人"],
-                quote: "「若有千條性命，決不留下一條不給工場。」",
+                quote: "「假使我有千條性命，決不留下一條不給中國——不，是給基督！」",
                 url: "https://www.bdcconline.net/zh-hant/stories/taylor-james-hudson"
             },
             {
@@ -13667,22 +13763,22 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 typeTitle: "開山破冰型",
                 bannerText: "苦學中文敲開福音大門的譯經先驅",
                 roleTitle: "中文譯經先驅",
-                oneLiner: "孤身來華克服封鎖，耗時多年完成首部中文聖經與字典。",
+                oneLiner: "首位來華新教宣教士，克服封鎖譯成《神天聖書》並編纂首部華英字典。",
                 rarity: "1.6%",
                 theme: { main: "#2B5B7C", bg: "#F2F7FA", badgeBg: "#E1EEF6" },
                 sprite: { gender: "male", hair: "#3D2B1F", hairLit: "#5E4332", outfit: "#334155", outfitLit: "#475569", hat: "none", prop: "scroll" },
                 years: "1782–1834",
                 icon: "📜",
                 archetype: "字典與譯經先驅型",
-                tags: ["#來華第一人", "#首部中文聖經", "#編纂字典"],
-                bestMatch: "克里威廉型 · 赫本型",
+                tags: ["#來華新教第一人", "#神天聖書譯者", "#首部華英字典"],
+                bestMatch: "克里威廉型 · 赫本博士型",
                 fields: ["mekong", "monsoon_island"],
                 backgrounds: ["seeker", "organizer"],
                 maritals: ["couple", "family"],
                 endings: ["RETIRED_GRAIN_OF_WHEAT"],
                 badges: ["方言達人", "聖經譯者", "神學奠基"],
-                quote: "「神所開的門，沒有人能關上。」",
-                url: "https://www.wellsofgrace.com/resources/biography/morrision.htm"
+                quote: "「先生，我不能，但我相信神能！」",
+                url: "https://www.bdcconline.net/zh-hant/stories/ma-lixun"
             },
             {
                 id: "mackay",
@@ -13692,7 +13788,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 mbtiCode: "ENFP-A-M",
                 typeTitle: "燃燒行動型",
                 bannerText: "一手拔牙行醫、一手興學傳道的實踐者",
-                roleTitle: "台灣醫療先鋒",
+                roleTitle: "北台灣醫療宣教先鋒",
                 oneLiner: "遠赴淡水行醫拔牙逾兩萬顆、興辦學堂，一生埋骨台灣。",
                 rarity: "2.3%",
                 theme: { main: "#0F766E", bg: "#F0FAF8", badgeBg: "#D8F3EE" },
@@ -13719,7 +13815,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 typeTitle: "無畏逆行型",
                 bannerText: "戰火中帶領百名孤兒翻山越嶺的勇者",
                 roleTitle: "八福客棧小婦人",
-                oneLiner: "憑兩鎊九便士獨闖山西開辦客棧，戰火中守護百名孤兒。",
+                oneLiner: "憑兩鎊九便士獨闖山西與同工開辦客棧，戰火中護送百名孤兒脫險。",
                 rarity: "1.9%",
                 theme: { main: "#9F3A33", bg: "#FDF4F3", badgeBg: "#FAE2E0" },
                 sprite: { gender: "female", hair: "#3E2723", hairLit: "#5D4037", outfit: "#1E3A8A", outfitLit: "#2563EB", hat: "none", prop: "lantern" },
@@ -13734,7 +13830,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 genderPref: "female",
                 endings: ["RETURNED_DIASPORA", "RETIRED_GRAIN_OF_WHEAT", "RETURNED_MENTOR"],
                 badges: ["寒冬暖陽", "方言達人", "跨國開荒者"],
-                quote: "「我並非神的首選，但因沒人肯去，所以我去了。」",
+                quote: "「我並非神的首選，只因別人不肯去，而我願意。」",
                 url: "https://www.bdcconline.net/zh-hant/stories/ai-weide"
             },
             {
@@ -13744,7 +13840,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 enName: "Jackie Pullinger",
                 mbtiCode: "INFJ-A-M",
                 typeTitle: "城寨牧羊型",
-                bannerText: "抱結他走入九龍城寨陪伴少年的牧者",
+                bannerText: "走入九龍城寨陪伴邊緣少年重生的牧者",
                 roleTitle: "九龍城寨之母",
                 oneLiner: "22歲走入九龍城寨，以無條件的愛與禱告助黑幫少年戒毒重生。",
                 rarity: "2.1%",
@@ -13753,7 +13849,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 years: "1944–",
                 icon: "🎸",
                 archetype: "城寨青年同行型",
-                tags: ["#九龍城寨", "#陪伴戒毒", "#街頭詩歌"],
+                tags: ["#九龍城寨", "#福音戒毒", "#聖士提芬會"],
                 bestMatch: "賀川豐彥型 · 艾偉德型",
                 fields: ["mekong", "tokyo_urban"],
                 backgrounds: ["caregiver", "creative"],
@@ -13762,7 +13858,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 endings: ["RETURNED_DIASPORA", "RETIRED_GRAIN_OF_WHEAT"],
                 badges: ["希望農夫", "好鄰舍", "都市牧人"],
                 quote: "「神要我們有一顆柔軟的心，和一雙堅硬的腳。」",
-                url: "https://zh-yue.wikipedia.org/wiki/%E6%BD%98%E9%9D%88%E5%8D%93"
+                url: "https://zh.wikipedia.org/zh-hk/%E6%BD%98%E9%9D%88%E5%8D%93"
             },
             {
                 id: "annie_skau",
@@ -13771,9 +13867,9 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 enName: "Annie Skau",
                 mbtiCode: "ESFJ-A-M",
                 typeTitle: "難民慈母型",
-                bannerText: "在荒山帳篷創辦療養院守護難民的慈母",
+                bannerText: "在調景嶺荒原創辦療養院守護難民的慈母",
                 roleTitle: "調景嶺靈實之母",
-                oneLiner: "在調景嶺難民營荒山架起帳篷療養院，一生守護貧病群體。",
+                oneLiner: "在調景嶺荒原從簡陋木屋創辦靈實療養院，一生守護貧病群體。",
                 rarity: "2.5%",
                 theme: { main: "#0F766E", bg: "#F0FAF8", badgeBg: "#D8F3EE" },
                 sprite: { gender: "female", hair: "#D97706", hairLit: "#FBBF24", outfit: "#F8FAFC", outfitLit: "#E2E8F0", hat: "nurse", prop: "medkit" },
@@ -13788,8 +13884,8 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 genderPref: "female",
                 endings: ["RETURNED_DIASPORA", "RETURNED_MENTOR"],
                 badges: ["寒冬暖陽", "好鄰舍", "同心伴侶"],
-                quote: "「哪裡有破碎的難民，哪裡就是我的祭壇。」",
-                url: "https://zh.wikipedia.org/zh-tw/%E5%8F%B8%E5%8A%A1%E9%81%93"
+                quote: "「我的信心本身不能成就任何事，惟有主耶穌要親自顯出祂的作為。」",
+                url: "https://www.bdcconline.net/zh-hant/stories/si-wudao"
             },
             {
                 id: "eric_liddell",
@@ -13814,7 +13910,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 maritals: ["couple", "family"],
                 endings: ["RETIRED_GRAIN_OF_WHEAT"],
                 badges: ["寒冬暖陽", "清潔良心", "至死忠心"],
-                quote: "「完全的順服，帶來完全的平安。」",
+                quote: "「環境看似摧毀一切，但神在廢墟中絕非無能為力。」",
                 url: "https://www.bdcconline.net/zh-hant/stories/li-airui"
             },
             {
@@ -13841,7 +13937,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 endings: ["RETIRED_GRAIN_OF_WHEAT"],
                 badges: ["雨林醫者", "至死忠心", "順服呼召"],
                 quote: "「付出不能保住的，去換取永不失去的，絕非傻瓜。」",
-                url: "https://zh.wikipedia.org/zh-tw/%E5%90%89%E5%A7%86%C2%B7%E8%89%BE%E7%95%A5%E7%89%B9"
+                url: "https://zh.wikipedia.org/zh-hk/%E5%90%89%E5%A7%86%C2%B7%E8%89%BE%E7%95%A5%E7%89%B9"
             },
             {
                 id: "elisabeth_elliot",
@@ -13850,9 +13946,9 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 enName: "Elisabeth Elliot",
                 mbtiCode: "INFJ-A-M",
                 typeTitle: "饒恕傳承型",
-                bannerText: "帶幼女住進仇敵部落譯經的饒恕使者",
+                bannerText: "帶幼女住進仇敵部落傳道的饒恕使者",
                 roleTitle: "雨林饒恕使者",
-                oneLiner: "丈夫殉道後帶幼女親赴雨林部落譯經，並以著作點燃萬人。",
+                oneLiner: "丈夫殉道後帶幼女住進雨林仇敵部落傳福音，並以著作點燃萬人。",
                 rarity: "1.3%",
                 theme: { main: "#9F3A33", bg: "#FDF4F3", badgeBg: "#FAE2E0" },
                 sprite: { gender: "female", hair: "#78350F", hairLit: "#B45309", outfit: "#2E5A36", outfitLit: "#437A4C", hat: "none", prop: "scroll" },
@@ -13867,8 +13963,8 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 genderPref: "female",
                 endings: ["RETURNED_MENTOR", "RETURNED_MEMOIR"],
                 badges: ["造字先鋒", "培育下一代", "點火人"],
-                quote: "「把未知的未來，交託給那位你所認識的神。」",
-                url: "https://www.tgcchinese.org/article/chance-to-die-amy-carmichael"
+                quote: "「秘訣在於基督在我裡面，而非我換了另一個環境。」",
+                url: "https://www.intoone.org/missionary_detail.php?id=203&language=cht"
             },
             {
                 id: "cameron_townsend",
@@ -13894,7 +13990,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 endings: ["RETURNED_MENTOR", "RETIRED_GRAIN_OF_WHEAT"],
                 badges: ["造字先鋒", "聖經譯者", "方言達人"],
                 quote: "「世上最大的宣教士，就是讀得懂的母語聖經。」",
-                url: "https://campusmomentum.com/blog/next-in-line/"
+                url: "https://www.intoone.org/missionary_detail.php?id=218&language=cht"
             },
             {
                 id: "lilias_trotter",
@@ -13903,9 +13999,9 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 enName: "Lilias Trotter",
                 mbtiCode: "ISFP-A-M",
                 typeTitle: "綠洲美學型",
-                bannerText: "捨棄英國畫壇盛名、遠赴北非綠洲的畫家",
+                bannerText: "捨棄英國畫壇前程、遠赴北非綠洲的畫家",
                 roleTitle: "撒哈拉畫家宣教士",
-                oneLiner: "捨棄倫敦藝術盛名，在北非綠洲以水彩與熱茶深耕四十年。",
+                oneLiner: "捨棄英國藝壇前程，在北非綠洲以水彩與熱茶深耕四十年。",
                 rarity: "1.1%",
                 theme: { main: "#0F766E", bg: "#F0FAF8", badgeBg: "#D8F3EE" },
                 sprite: { gender: "female", hair: "#92400E", hairLit: "#D97706", outfit: "#0F766E", outfitLit: "#14B8A6", hat: "beret", prop: "palette" },
@@ -13921,7 +14017,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 endings: ["RETIRED_GRAIN_OF_WHEAT"],
                 badges: ["沙漠之友", "方言達人", "至死忠心"],
                 quote: "「將靈魂聚焦於主，世上虛名便顯得黯淡。」",
-                url: "https://www.imb.org/2019/06/12/missionaries-you-should-know-lilias-trotter/"
+                url: "https://tc.tgcchinese.org/article/passion-impossible-lilias-trotter"
             },
             {
                 id: "samuel_zwemer",
@@ -13946,8 +14042,8 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 maritals: ["couple", "family"],
                 endings: ["RETURNED_MENTOR"],
                 badges: ["沙漠之友", "患難庇護", "點火人"],
-                quote: "「除了愛，沒有任何武器能贏得人心。」",
-                url: "https://en.wikipedia.org/wiki/Samuel_Marinus_Zwemer"
+                quote: "「宣教的歷史，就是禱告蒙應允的歷史。」",
+                url: "https://www.intoone.org/missionary_detail.php?id=215&language=cht"
             },
             {
                 id: "william_carey",
@@ -13956,7 +14052,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 enName: "William Carey",
                 mbtiCode: "INTJ-A-M",
                 typeTitle: "宣教奠基型",
-                bannerText: "從鞋匠自學翻譯40種語言聖經的奠基者",
+                bannerText: "從鞋匠自學、領團隊譯經逾35語的奠基者",
                 roleTitle: "近代宣教之父",
                 oneLiner: "從鞋匠自學成為語言學者，在印度譯經興學41年未曾返國。",
                 rarity: "1.7%",
@@ -13965,7 +14061,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 years: "1761–1834",
                 icon: "🌱",
                 archetype: "堅毅譯經改革型",
-                tags: ["#近代宣教之父", "#40種語言譯經", "#41年不返國"],
+                tags: ["#近代宣教之父", "#團隊譯經逾35語", "#41年不返國"],
                 bestMatch: "馬禮遜型 · 耶德遜型",
                 fields: ["monsoon_island"],
                 backgrounds: ["seeker", "organizer"],
@@ -13973,7 +14069,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 endings: ["RETIRED_GRAIN_OF_WHEAT"],
                 badges: ["海島燈塔", "聖經譯者", "神學奠基"],
                 quote: "「向神求大事，為神做大事！」",
-                url: "https://zh.wikipedia.org/zh-tw/%E5%A8%81%E5%BB%89%C2%B7%E5%85%8B%E7%90%86"
+                url: "https://zh.wikipedia.org/zh-hk/%E5%A8%81%E5%BB%89%C2%B7%E5%85%8B%E7%90%86"
             },
             {
                 id: "amy_carmichael",
@@ -13984,14 +14080,14 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 typeTitle: "貧童守護型",
                 bannerText: "在南印度守護千名底層貧童55年的阿瑪",
                 roleTitle: "多納烏爾阿瑪",
-                oneLiner: "在南印度連續服事55年未曾返國，晚年臥病仍寫書35本。",
+                oneLiner: "在南印度連續服事55年未曾返國，一生著書35本、臥病廿載仍筆耕。",
                 rarity: "1.5%",
                 theme: { main: "#9F3A33", bg: "#FDF4F3", badgeBg: "#FAE2E0" },
                 sprite: { gender: "female", hair: "#292524", hairLit: "#44403C", outfit: "#BE123C", outfitLit: "#E11D48", hat: "none", prop: "bible" },
                 years: "1867–1951",
                 icon: "🪷",
                 archetype: "底層貧童守護型",
-                tags: ["#南印度55年", "#拯救賤民孩童", "#病榻寫書35本"],
+                tags: ["#南印度55年", "#拯救神廟受虐童", "#一生著書35本"],
                 bestMatch: "艾偉德型 · 章伯斯型",
                 fields: ["monsoon_island", "tokyo_urban"],
                 backgrounds: ["caregiver", "creative"],
@@ -14000,7 +14096,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 endings: ["RETIRED_GRAIN_OF_WHEAT", "BREAKDOWN", "RETURNED_MEMOIR"],
                 badges: ["海島燈塔", "持守聖潔", "培育下一代"],
                 quote: "「人可以給予卻沒有愛，但絕不能愛卻不給予。」",
-                url: "https://zh.wikipedia.org/zh-tw/%E8%B3%88%E8%89%BE%E6%A2%85"
+                url: "https://zh.wikipedia.org/zh-hk/%E8%B3%88%E8%89%BE%E6%A2%85"
             },
             {
                 id: "adoniram_judson",
@@ -14011,22 +14107,22 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 typeTitle: "患難堅忍型",
                 bannerText: "挺過死牢酷刑守護緬文聖經的堅忍使徒",
                 roleTitle: "緬甸福音使徒",
-                oneLiner: "挺過死牢酷刑守護緬文聖經手稿，見證百間本土教會誕生。",
+                oneLiner: "挺過死牢酷刑守護緬文聖經手稿，見證數十間教會與七千信徒。",
                 rarity: "1.4%",
                 theme: { main: "#2B5B7C", bg: "#F2F7FA", badgeBg: "#E1EEF6" },
                 sprite: { gender: "male", hair: "#4A2E1B", hairLit: "#70482C", outfit: "#334155", outfitLit: "#475569", hat: "none", prop: "bible" },
                 years: "1788–1850",
                 icon: "⛓️",
                 archetype: "百折不撓譯經型",
-                tags: ["#死牢枕頭藏聖經", "#六年首位信徒", "#植堂百間"],
-                bestMatch: "克里威廉型 · 斯旺型",
+                tags: ["#死牢枕頭藏聖經", "#六年首位信徒", "#七千信徒歸主"],
+                bestMatch: "克里威廉型 · 季雅各型",
                 fields: ["mekong", "monsoon_island"],
                 backgrounds: ["seeker", "caregiver"],
                 maritals: ["couple", "family"],
                 endings: ["RETIRED_GRAIN_OF_WHEAT"],
                 badges: ["山寨之友", "聖經譯者", "屬靈父親"],
                 quote: "「前途如同神的應許一樣光明！」",
-                url: "https://en.wikipedia.org/wiki/Adoniram_Judson"
+                url: "https://umot.group/%E3%80%90%E5%AE%A3%E6%95%99%E5%A3%AB%E6%95%85%E4%BA%8B%E3%80%91%E8%80%B6%E5%BE%B7%E9%81%9C%EF%BC%88adoniram-judson%EF%BC%89/"
             },
             {
                 id: "james_hepburn",
@@ -14035,24 +14131,24 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 enName: "James C. Hepburn",
                 mbtiCode: "ESTJ-A-M",
                 typeTitle: "文教開創型",
-                bannerText: "行醫萬人並創立日語羅馬字的開創先驅",
+                bannerText: "橫濱行醫逾萬人、創平文式羅馬字的先驅",
                 roleTitle: "日本近代醫教先驅",
-                oneLiner: "在東京行醫萬人、創立平文式羅馬字並翻譯首部日文聖經。",
+                oneLiner: "在橫濱義診逾萬人、創平文式羅馬字並合譯首部日文全本聖經。",
                 rarity: "2.7%",
                 theme: { main: "#2B5B7C", bg: "#F2F7FA", badgeBg: "#E1EEF6" },
                 sprite: { gender: "male", hair: "#94A3B8", hairLit: "#E2E8F0", outfit: "#1E293B", outfitLit: "#334155", hat: "none", prop: "medkit" },
                 years: "1815–1911",
                 icon: "🗼",
                 archetype: "都會醫教奠基型",
-                tags: ["#東京義診", "#平文式羅馬字", "#創辦明治學院"],
+                tags: ["#橫濱義診", "#平文式羅馬字", "#創辦明治學院"],
                 bestMatch: "馬禮遜型 · 賀川豐彥型",
                 fields: ["tokyo_urban"],
                 backgrounds: ["organizer", "seeker"],
                 maritals: ["couple"],
                 endings: ["RETURNED_MENTOR", "RETURNED_DIASPORA"],
                 badges: ["都市牧人", "方言達人", "聖經譯者", "同心伴侶"],
-                quote: "「醫療打開心門，神的話語更新靈魂。」",
-                url: "https://en.wikipedia.org/wiki/Christianity_in_Japan"
+                quote: "「你們願意人怎樣待你們，你們也要怎樣待人。」",
+                url: "https://zh.wikipedia.org/zh-hk/%E8%A9%B9%E5%A7%86%E6%96%AF%C2%B7%E6%9F%AF%E8%92%82%E6%96%AF%C2%B7%E8%B5%AB%E6%9C%AC"
             },
             {
                 id: "toyohiko_kagawa",
@@ -14061,50 +14157,50 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 enName: "Toyohiko Kagawa",
                 mbtiCode: "ENFP-A-M",
                 typeTitle: "街頭關懷型",
-                bannerText: "奔赴東京震災與基層社區的行動牧人",
-                roleTitle: "東京都會牧人",
-                oneLiner: "走入東京基層與關東震災區救濟災民，以行動活出十字架之愛。",
+                bannerText: "深耕神戶貧民窟、奔赴東京救災的牧人",
+                roleTitle: "貧民窟與都會牧人",
+                oneLiner: "住進神戶貧民窟十餘載、奔赴東京救濟關東震災，活出十架大愛。",
                 rarity: "2.2%",
                 theme: { main: "#0F766E", bg: "#F0FAF8", badgeBg: "#D8F3EE" },
                 sprite: { gender: "male", hair: "#1C1917", hairLit: "#44403C", outfit: "#2E5A36", outfitLit: "#437A4C", hat: "glasses", prop: "lantern" },
                 years: "1888–1960",
                 icon: "🚃",
                 archetype: "都會震災牧人型",
-                tags: ["#東京震災救濟", "#關懷基層勞工", "#合作社先鋒"],
-                bestMatch: "潘靈卓型 · 赫本型",
+                tags: ["#神戶貧民窟", "#關東震災救濟", "#合作社先鋒"],
+                bestMatch: "潘靈卓型 · 赫本博士型",
                 fields: ["tokyo_urban"],
                 backgrounds: ["caregiver", "organizer"],
                 maritals: ["couple", "family"],
                 endings: ["RETURNED_DIASPORA", "RETURNED_MENTOR"],
                 badges: ["都市牧人", "好鄰舍", "清潔良心"],
-                quote: "「唯有活出捨己的愛，才能真正醫治城市。」",
-                url: "https://en.wikipedia.org/wiki/Christianity_in_Japan"
+                quote: "「耶穌的神，是一位行動的神。」",
+                url: "https://zh.wikipedia.org/zh-hk/%E8%B3%80%E5%B7%9D%E8%B1%90%E5%BD%A5"
             },
             {
-                id: "edward_stallybrass",
-                animal: { id: "polar_bear", icon: "🐻‍❄️", name: "極地白熊" },
-                name: "斯塔利布拉斯",
-                enName: "E. Stallybrass",
+                id: "james_gilmour",
+                animal: { id: "polar_bear", icon: "🐻‍❄️", name: "雪原白熊" },
+                name: "季雅各",
+                enName: "James Gilmour",
                 mbtiCode: "INTP-A-M",
-                typeTitle: "極地守望型",
-                bannerText: "在西伯利亞零下凍土守望譯經22年的先鋒",
-                roleTitle: "西伯利亞先鋒",
-                oneLiner: "在西伯利亞暴風雪中守望22年，完成布里亞特蒙古文聖經。",
+                typeTitle: "草原守望型",
+                bannerText: "獨行蒙古寒原住帳篷廿一年的草原使徒",
+                roleTitle: "蒙古草原使徒",
+                oneLiner: "身穿蒙袍住進蒙古包廿一年，行醫傳道、靜候十四載終見首位信徒。",
                 rarity: "1.2%",
                 theme: { main: "#2B5B7C", bg: "#F2F7FA", badgeBg: "#E1EEF6" },
                 sprite: { gender: "male", hair: "#5C3824", hairLit: "#8B5A3C", outfit: "#475569", outfitLit: "#64748B", hat: "ushanka", prop: "scroll" },
-                years: "1794–1884",
+                years: "1843–1891",
                 icon: "❄️",
-                archetype: "極地凍土譯經型",
-                tags: ["#西伯利亞零下40度", "#遊牧帳篷", "#蒙古文聖經"],
+                archetype: "寒原遊牧守望型",
+                tags: ["#蒙古草原21年", "#蒙古包遊牧", "#十四年首位信徒"],
                 bestMatch: "耶德遜型 · 富能仁型",
                 fields: ["siberia"],
                 backgrounds: ["seeker", "caregiver"],
                 maritals: ["couple", "family"],
                 endings: ["RETURNED_MENTOR", "RETIRED_GRAIN_OF_WHEAT"],
                 badges: ["極地火種", "聖經譯者", "方言達人"],
-                quote: "「冰雪雖冷，卻凍結不了神話語的火熱。」",
-                url: "https://en.wikipedia.org/wiki/Edward_Stallybrass"
+                quote: "「廣袤原野的莊稼已經熟透，卻難見孤單的收割工人——遠赴海外顯然是我的責任。」",
+                url: "https://www.bdcconline.net/zh-hant/stories/ji-yage"
             },
             {
                 id: "ct_studd",
@@ -14113,16 +14209,16 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 enName: "C.T. Studd",
                 mbtiCode: "ESTP-A-M",
                 typeTitle: "傾囊開荒型",
-                bannerText: "捐出全部遺產、橫跨亞非三洲的開荒者",
+                bannerText: "捐出全部遺產、跨越中印非三地的開荒者",
                 roleTitle: "劍橋七傑開荒者",
-                oneLiner: "放棄球星榮耀與巨額遺產，一生跨越中、印、非三洲開荒植堂。",
+                oneLiner: "放棄板球榮耀與巨額遺產，一生跨越中、印、非三地宣教開荒。",
                 rarity: "1.6%",
                 theme: { main: "#9F3A33", bg: "#FDF4F3", badgeBg: "#FAE2E0" },
                 sprite: { gender: "male", hair: "#78350F", hairLit: "#B45309", outfit: "#9A3412", outfitLit: "#EA580C", hat: "explorer", prop: "compass" },
                 years: "1860–1931",
                 icon: "🔥",
                 archetype: "跨洲傾囊熱血型",
-                tags: ["#劍橋七傑", "#捐出全部遺產", "#跨越亞非三洲"],
+                tags: ["#劍橋七傑", "#捐出全部遺產", "#跨越中印非三地"],
                 bestMatch: "戴德生型 · 李愛銳型",
                 fields: ["amazon_tribe", "monsoon_island", "north_africa"],
                 backgrounds: ["organizer", "seeker"],
@@ -14130,7 +14226,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 endings: ["RETIRED_GRAIN_OF_WHEAT"],
                 badges: ["跨國開荒者", "清潔良心", "立約留守者", "至死忠心"],
                 quote: "「若耶穌為我死，我為祂作任何犧牲都嫌太小！」",
-                url: "https://zh.wikipedia.org/zh-tw/%E6%96%BD%E8%BE%BE%E5%BE%B7"
+                url: "https://zh.wikipedia.org/zh-hk/%E6%96%BD%E9%81%94%E5%BE%B7"
             },
             {
                 id: "livingstone",
@@ -14139,7 +14235,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 enName: "David Livingstone",
                 mbtiCode: "ISTP-A-M",
                 typeTitle: "荒原開路型",
-                bannerText: "徒步五萬里行醫廢奴、心葬非洲的探險家",
+                bannerText: "徒步近三萬英里行醫廢奴、心葬非洲的探險家",
                 roleTitle: "非洲醫療探險家",
                 oneLiner: "徒步非洲內陸行醫並推動廢奴，離世後心臟永遠埋在非洲樹下。",
                 rarity: "1.8%",
@@ -14148,7 +14244,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 years: "1813–1873",
                 icon: "🧭",
                 archetype: "醫療探險廢奴型",
-                tags: ["#徒步非洲五萬里", "#廢除黑奴買賣", "#心葬工場樹下"],
+                tags: ["#徒步近三萬英里", "#廢除黑奴買賣", "#心葬工場樹下"],
                 bestMatch: "馬偕型 · 施達德型",
                 fields: ["north_africa", "amazon_tribe"],
                 backgrounds: ["caregiver", "organizer"],
@@ -14165,9 +14261,9 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 enName: "Oswald Chambers",
                 mbtiCode: "INFJ-A-M",
                 typeTitle: "受傷醫治型",
-                bannerText: "在沙漠營區以熱茶與講道牧養青年的導師",
+                bannerText: "在沙漠軍營以熱茶與講道牧養士兵的導師",
                 roleTitle: "竭誠為主導師",
-                oneLiner: "走過低谷後在沙漠營區以熱茶與講道牧養青年，留下《竭誠為主》。",
+                oneLiner: "走過四年低谷後在埃及軍營以熱茶與講道牧養士兵，留下《竭誠為主》。",
                 rarity: "1.5%",
                 theme: { main: "#9A4D16", bg: "#FDF7F0", badgeBg: "#FCECD9" },
                 sprite: { gender: "male", hair: "#292524", hairLit: "#57534E", outfit: "#2E5A36", outfitLit: "#437A4C", hat: "none", prop: "coffee" },
@@ -14182,7 +14278,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 endings: ["RETURNED_MENTOR", "RETURNED_MEMOIR", "BREAKDOWN"],
                 badges: ["寒冬暖陽", "浴火重生", "點火人", "持守聖潔"],
                 quote: "「在苦難中所經歷的，正是為了成為別人的供應。」",
-                url: "https://en.wikipedia.org/wiki/Oswald_Chambers"
+                url: "https://zh.wikipedia.org/zh-hk/%E7%AB%A0%E4%BC%AF%E6%96%AF"
             }
         ];
 
@@ -14561,20 +14657,20 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 mackay: "正如馬偕走遍鄉間拔牙行醫、深愛這片土地直到終老",
                 gladys_aylward: "正如小婦人艾偉德不懼險阻、以無條件的愛守護百名孤兒",
                 jackie_pullinger: "正如潘靈卓走進九龍城寨最暗角落、以溫柔與禱告陪伴邊緣人",
-                annie_skau: "正如司務道帶著柔弱身軀卻以堅定母愛牧養無數病患與群羊",
+                annie_skau: "正如司務道無懼荒山艱苦、以堅定母愛守護無數病患與難民",
                 eric_liddell: "正如李愛銳放下世界掌聲、在苦難與壓迫中依然奔跑天路",
-                jim_elliot: "正如艾略特深信「捨棄不能留住的，去換取不能失去的」",
-                elisabeth_elliot: "正如伊莉莎白以寬恕回應傷痛、走回仇敵部落見證十字架大愛",
-                cameron_townsend: "正如湯森看見母語聖經的力量、為少數族群翻開真理大門",
-                lilias_trotter: "正如陶德姊妹放下藝術榮耀、在北非大漠以靜默之美耕耘多年",
+                jim_elliot: "正如吉姆·艾略特深信「付出不能保住的，去換取永不失去的」",
+                elisabeth_elliot: "正如伊麗莎白以寬恕回應傷痛、走回仇敵部落見證十字架大愛",
+                cameron_townsend: "正如湯森德看見母語聖經的力量、為少數族群翻開真理大門",
+                lilias_trotter: "正如莉莉亞斯·特羅特放下藝壇前程、在北非大漠以靜默之美耕耘四十載",
                 samuel_zwemer: "正如茲威默數十年堅守阿拉伯世界、成為被稱為「穆斯林使徒」的守望者",
-                william_carey: "正如威廉克理宣告「向神求大事、為神作大事」、一生傾力譯經與教育",
+                william_carey: "正如克里威廉宣告「向神求大事，為神做大事」、一生傾力譯經與教育",
                 amy_carmichael: "正如賈艾梅數十年不返故土、築起避風港拯救無數受苦孩童",
                 adoniram_judson: "正如耶德遜歷盡病痛與牢獄考驗、仍為緬甸留下整部母語聖經",
                 james_hepburn: "正如赫本博士以醫療與辭典服事日本、用專業敲開冰冷門戶",
                 toyohiko_kagawa: "正如賀川豐彥走進貧民窟與底層同行、活出有溫度的城市福音",
-                edward_stallybrass: "正如史達理在西伯利亞嚴寒中默默譯經、把溫暖帶進極地草原",
-                ct_studd: "正如施達德跨越歐亞非三洲開荒、把一生毫無保留獻給未得之民",
+                james_gilmour: "正如季雅各身穿蒙袍在塞外寒原獨行廿一載、以醫療與忍耐守望遊牧百姓",
+                ct_studd: "正如施達德跨越中、印、非三地宣教開荒、把一生毫無保留獻給未得之民",
                 livingstone: "正如李文斯頓用雙腳丈量未知內陸、把心永遠留在了他所愛的人民中間",
                 oswald_chambers: "正如章伯斯在沙漠營地以生命澆奠、即使帶著傷痕仍成為萬人屬靈安慰"
             };
@@ -14614,7 +14710,8 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
             try {
                 const raw = localStorage.getItem('missionary_unlocked_heroes_v1') || '[]';
                 const arr = JSON.parse(raw);
-                return Array.isArray(arr) ? arr : [];
+                if (!Array.isArray(arr)) return [];
+                return [...new Set(arr.map(id => id === 'edward_stallybrass' ? 'james_gilmour' : id))];
             } catch (e) {
                 return [];
             }
@@ -14990,6 +15087,18 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                                 </div>
                             </div>
                         </article>
+                        <a href="${hero.url}" target="_blank" rel="noopener noreferrer"
+                            class="mt-2 flex items-center justify-between gap-2 px-3 py-2 rounded-2xl bg-white border border-b-2 shadow-sm transition"
+                            style="background:#FFFDF9; border-color:#D8CBB3; border-bottom-color:#C7B698; color:#221B15; text-decoration:none;">
+                            <div class="flex items-center gap-2 min-w-0 text-left">
+                                <span class="text-sm flex-shrink-0">📖</span>
+                                <div class="min-w-0">
+                                    <div class="text-xs font-black truncate" style="color:#2C5E4E;">閱讀【${hero.name}】真實生平傳記</div>
+                                    <div class="text-xs font-bold truncate" style="color:#8F8275; font-size:11px; line-height:1.3;">${hero.enName}（${hero.years}）· 中文傳記資料</div>
+                                </div>
+                            </div>
+                            <span class="text-xs font-black flex-shrink-0" style="color:#2C5E4E;">前往 ↗</span>
+                        </a>
                         <div class="text-center text-[11px] font-bold text-[#221B15]/55 tracking-widest mt-2">
                             你會被差派去哪裡？
                         </div>
