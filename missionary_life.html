@@ -2072,54 +2072,171 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
             animation: itemFloatUp 1.5s ease-out infinite;
         }
 
-        /* 長輩友善「一鍵特大字」升級模式（不破壞單頁結構與 .dirb-story-card 最小高度鎖定） */
-        body.elder-xl-font .dirb-story-card p,
-        body.elder-xl-font .text-sm {
-            font-size: 16.5px !important;
-            line-height: 1.58 !important;
+        /* 長輩友善「一鍵特大字」全面放大模式（使用 #game-container 高權重確保全頁、彈窗、抽屜、選角、裝備、圖鑑、總結全部同步放大） */
+        body.elder-xl-font #game-container .text-\[10px\],
+        body.elder-xl-font #game-container .text-\[10\.5px\],
+        body.elder-xl-font .dirb-drawer-sheet .text-\[10px\],
+        body.elder-xl-font .dirb-drawer-sheet .text-\[10\.5px\] {
+            font-size: 13.5px !important;
+            line-height: 1.42 !important;
         }
-        body.elder-xl-font .dirb-opt-title,
-        body.elder-xl-font .rpg-tile-title {
-            font-size: 16.5px !important;
+        body.elder-xl-font #game-container .text-\[11px\],
+        body.elder-xl-font #game-container .text-\[11\.5px\],
+        body.elder-xl-font .dirb-drawer-sheet .text-\[11px\],
+        body.elder-xl-font .dirb-drawer-sheet .text-\[11\.5px\] {
+            font-size: 14.5px !important;
+            line-height: 1.45 !important;
+        }
+        body.elder-xl-font #game-container .text-xs,
+        body.elder-xl-font .dirb-drawer-sheet .text-xs {
+            font-size: 16px !important;
+            line-height: 1.48 !important;
+        }
+        body.elder-xl-font #game-container .text-sm,
+        body.elder-xl-font #game-container .text-\[12\.5px\],
+        body.elder-xl-font #game-container .text-\[13px\],
+        body.elder-xl-font #game-container .text-\[14\.5px\],
+        body.elder-xl-font #game-container .dirb-story-card p,
+        body.elder-xl-font .dirb-drawer-sheet .text-sm {
+            font-size: 18px !important;
+            line-height: 1.54 !important;
+        }
+        body.elder-xl-font #game-container .text-base,
+        body.elder-xl-font .dirb-drawer-sheet .text-base {
+            font-size: 19.5px !important;
+            line-height: 1.56 !important;
+        }
+        body.elder-xl-font #game-container .text-lg,
+        body.elder-xl-font .dirb-drawer-sheet .text-lg {
+            font-size: 21.5px !important;
+            line-height: 1.4 !important;
+        }
+        body.elder-xl-font #game-container .text-xl,
+        body.elder-xl-font #game-container .dirb-story-card h3,
+        body.elder-xl-font .dirb-drawer-sheet .text-xl {
+            font-size: 23.5px !important;
+            line-height: 1.32 !important;
+        }
+        body.elder-xl-font #game-container .text-2xl {
+            font-size: 28px !important;
+            line-height: 1.25 !important;
+        }
+        body.elder-xl-font #game-container .dirb-opt-btn span:first-child,
+        body.elder-xl-font #game-container .dirb-opt-title,
+        body.elder-xl-font #game-container .rpg-tile-title {
+            font-size: 18px !important;
             line-height: 1.38 !important;
         }
-        body.elder-xl-font .dirb-opt-sub,
-        body.elder-xl-font .rpg-tile-sub,
-        body.elder-xl-font .rpg-tile-desc,
-        body.elder-xl-font .text-xs {
-            font-size: 13.5px !important;
+        body.elder-xl-font #game-container .dirb-opt-sub,
+        body.elder-xl-font #game-container .rpg-tile-sub,
+        body.elder-xl-font #game-container .rpg-tile-desc,
+        body.elder-xl-font #game-container .rpg-synergy-banner,
+        body.elder-xl-font #game-container .rpg-guide-text,
+        body.elder-xl-font #game-container .rpg-guide-step {
+            font-size: 15px !important;
+            line-height: 1.4 !important;
         }
-        body.elder-xl-font .dirb-stat-label,
-        body.elder-xl-font .dirb-stat-val {
-            font-size: 13.5px !important;
+        body.elder-xl-font #game-container .dirb-stat-label,
+        body.elder-xl-font #game-container .dirb-stat-val,
+        body.elder-xl-font #game-container .rpg-hud-stat-top,
+        body.elder-xl-font #game-container .rpg-hud-stat-val {
+            font-size: 15px !important;
+        }
+        body.elder-xl-font #game-container .dirb-glass-pill,
+        body.elder-xl-font #game-container .dirb-base-pill,
+        body.elder-xl-font #game-container .dirb-rate,
+        body.elder-xl-font #game-container .rpg-delta-chip,
+        body.elder-xl-font #game-container .rpg-step-tag,
+        body.elder-xl-font #game-container .rpg-screen-title {
+            font-size: 14px !important;
+        }
+        body.elder-xl-font #game-container .dirb-dock-btn,
+        body.elder-xl-font #game-container .dirb-prayer-remind,
+        body.elder-xl-font #game-container .rpg-tab-btn,
+        body.elder-xl-font #game-container .rpg-dice-btn,
+        body.elder-xl-font #game-container .rpg-gender-btn,
+        body.elder-xl-font #game-container .rpg-name-input,
+        body.elder-xl-font #game-container .dirb-cta-btn {
+            font-size: 16.5px !important;
+        }
+        body.elder-xl-font #main-header h1 {
+            font-size: 20px !important;
+        }
+        body.elder-xl-font #game-container .rpg-select-screen {
+            overflow-y: auto !important;
+        }
+        body.elder-xl-font #game-container .rpg-console-deck {
+            overflow-y: visible !important;
         }
 
-        /* 手機瀏覽器（iOS Safari / Chrome 含網址列時可用高度約 640~760px）自動精簡垂直比例，讓 3 個選項一屏完整呈現免捲動 */
-        @media (max-height: 780px) {
-            #main-header { padding-top: 6px !important; padding-bottom: 6px !important; }
-            #field-rpg-canvas,
-            #pre-street-canvas { height: 150px !important; }
-            .dirb-hero-frame > svg,
-            .dirb-hero-frame > div > svg { height: 150px !important; }
-            .dirb-cap-bar { margin-bottom: 3px; font-size: 11px; }
-            .dirb-stats-strip { padding: 6px 9px; gap: 6px; }
-            .dirb-story-card { min-height: 210px; padding: 11px 12px; }
-            .dirb-story-card h3 { font-size: 19px; line-height: 1.3; margin-bottom: 4px !important; }
-            .dirb-story-card > div > p { font-size: 14.5px; line-height: 1.48; }
-            .dirb-story-card .mt-3\.5 { margin-top: 8px !important; }
-            .dirb-story-card .gap-2 { gap: 6px !important; }
-            .dirb-opt-btn { padding: 8px 11px; border-radius: 13px; }
-            .dirb-opt-title { font-size: 14.5px; line-height: 1.32; }
-            .dirb-opt-sub { font-size: 11.5px; margin-top: 2px; }
-            .dirb-dock { padding: 6px 10px calc(6px + env(safe-area-inset-bottom, 0px)); }
-            .dirb-dock-btn { padding: 7px 6px; font-size: 12.5px; }
+        /* 手機瀏覽器單頁免捲動自適應（覆蓋 iPhone SE / iPhone 15 / Pro Max Safari 及 Android Chrome 含網址列可視高度） */
+        @media (max-height: 860px) and (max-width: 520px), (max-height: 780px) {
+            #main-header { padding-top: 5px !important; padding-bottom: 5px !important; }
+            /* 選角與行囊配搭頁（STEP 1/2 & 2/2）：壓縮上方舞台與格子間距，令底部「去配裝備／確認裝備出發」一屏免捲動可見 */
+            body:not(.elder-xl-font) .rpg-showcase-stage { padding: 6px 12px 6px; }
+            body:not(.elder-xl-font) .rpg-stage-topbar { margin-bottom: 4px; }
+            body:not(.elder-xl-font) .rpg-diorama-box > div > svg { height: 112px !important; }
+            body:not(.elder-xl-font) .rpg-nameplate-bar { margin-top: 5px; padding: 3px 6px; }
+            body:not(.elder-xl-font) .rpg-name-input { padding: 3px 8px; font-size: 14px; }
+            body:not(.elder-xl-font) .rpg-hud-stats { margin-top: 5px; gap: 4px; }
+            body:not(.elder-xl-font) .rpg-hud-stat { padding: 4px 5px; border-radius: 10px; }
+            body:not(.elder-xl-font) .rpg-hud-stat-top { margin-bottom: 2px; font-size: 11px; }
+            body:not(.elder-xl-font) .rpg-equip-slots { margin-top: 5px; gap: 6px; }
+            body:not(.elder-xl-font) .rpg-equip-slot { padding: 4px 7px; gap: 6px; border-radius: 11px; }
+            body:not(.elder-xl-font) .rpg-slot-icon { width: 24px; height: 24px; border-radius: 7px; }
+            body:not(.elder-xl-font) .rpg-console-deck { padding: 6px 12px calc(8px + env(safe-area-inset-bottom, 0px)); }
+            body:not(.elder-xl-font) .rpg-guide-bar { margin-bottom: 4px; }
+            body:not(.elder-xl-font) .rpg-tabs { margin-bottom: 6px; padding: 3px; gap: 4px; }
+            body:not(.elder-xl-font) .rpg-tab-btn { padding: 5px 4px; font-size: 13px; }
+            body:not(.elder-xl-font) .rpg-tile-grid-2,
+            body:not(.elder-xl-font) .rpg-tile-grid-3 { gap: 6px; }
+            body:not(.elder-xl-font) .rpg-tile { padding: 7px 9px; border-radius: 13px; }
+            body:not(.elder-xl-font) .rpg-synergy-banner { margin-bottom: 5px; padding: 5px 8px; font-size: 11.5px; }
+            body:not(.elder-xl-font) .rpg-inv-grid { gap: 6px; }
+            body:not(.elder-xl-font) .rpg-inv-slot { padding: 6px 4px 5px; gap: 2px; border-radius: 12px; }
+            body:not(.elder-xl-font) .rpg-inv-inspector { margin-top: 5px; padding: 5px 9px; border-radius: 12px; }
+            body:not(.elder-xl-font) .rpg-console-deck > .grid.mt-3 { margin-top: 6px !important; }
+            body:not(.elder-xl-font) .rpg-console-deck > .grid button { padding-top: 8px !important; padding-bottom: 8px !important; }
+
+            /* 工場、出發前與世界地圖頁：一屏完整呈現 */
+            body:not(.elder-xl-font) #field-rpg-canvas,
+            body:not(.elder-xl-font) #pre-street-canvas { height: 152px !important; }
+            body:not(.elder-xl-font) .dirb-hero-frame > svg,
+            body:not(.elder-xl-font) .dirb-hero-frame > div > svg { height: 146px !important; }
+            body:not(.elder-xl-font) .dirb-hero-frame.compact > div > svg { height: 118px !important; }
+            body:not(.elder-xl-font) .dirb-stats-strip { padding: 6px 9px; gap: 6px; }
+            body:not(.elder-xl-font) .dirb-story-card { min-height: 204px; padding: 11px 12px; }
+            body:not(.elder-xl-font) .dirb-story-card h3 { font-size: 19px; line-height: 1.28; margin-bottom: 4px !important; }
+            body:not(.elder-xl-font) .dirb-story-card > div > p { font-size: 14.5px; line-height: 1.45; }
+            body:not(.elder-xl-font) .dirb-story-card .mt-3\.5 { margin-top: 8px !important; }
+            body:not(.elder-xl-font) .dirb-story-card .gap-2 { gap: 6px !important; }
+            body:not(.elder-xl-font) .dirb-opt-btn { padding: 8px 11px; border-radius: 13px; }
+            body:not(.elder-xl-font) .dirb-dock { padding: 6px 10px calc(6px + env(safe-area-inset-bottom, 0px)); }
+            body:not(.elder-xl-font) .dirb-dock-btn { padding: 7px 6px; font-size: 12.5px; }
+
+            /* 總結拍立得頁：精簡高度令拍立得＋傳記卡＋按鈕一屏可見 */
+            body:not(.elder-xl-font) #final-legacy-scene-holder { height: 132px !important; }
+            body:not(.elder-xl-font) #final-pixel-stage-holder svg { width: 120px !important; height: 96px !important; }
         }
-        @media (max-height: 670px) {
-            #field-rpg-canvas,
-            #pre-street-canvas { height: 132px !important; }
-            .dirb-hero-frame > svg,
-            .dirb-hero-frame > div > svg { height: 132px !important; }
-            .dirb-opt-btn { padding: 7px 10px; }
+        @media (max-height: 730px) {
+            body:not(.elder-xl-font) .rpg-diorama-box > div > svg { height: 96px !important; }
+            body:not(.elder-xl-font) #field-rpg-canvas,
+            body:not(.elder-xl-font) #pre-street-canvas { height: 134px !important; }
+            body:not(.elder-xl-font) .dirb-hero-frame > svg,
+            body:not(.elder-xl-font) .dirb-hero-frame > div > svg { height: 130px !important; }
+            body:not(.elder-xl-font) .dirb-hero-frame.compact > div > svg { height: 102px !important; }
+            body:not(.elder-xl-font) .dirb-story-card { min-height: 186px; padding: 9px 11px; }
+            body:not(.elder-xl-font) .dirb-opt-btn { padding: 7px 10px; }
+            body:not(.elder-xl-font) #final-legacy-scene-holder { height: 112px !important; }
+        }
+        @media (max-height: 660px) {
+            body:not(.elder-xl-font) .rpg-diorama-box > div > svg { height: 84px !important; }
+            body:not(.elder-xl-font) #field-rpg-canvas,
+            body:not(.elder-xl-font) #pre-street-canvas { height: 118px !important; }
+            body:not(.elder-xl-font) .dirb-hero-frame > svg,
+            body:not(.elder-xl-font) .dirb-hero-frame > div > svg { height: 116px !important; }
+            body:not(.elder-xl-font) .rpg-inv-slot { padding: 4px 3px; }
+            body:not(.elder-xl-font) .rpg-slot-icon { width: 22px; height: 22px; }
         }
     </style>
 </head>
@@ -10049,7 +10166,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                             <button type="button" onclick="selectOrigin('${o.id}')" class="rpg-tile ${o.id === window.selectedOrigin ? 'is-selected' : ''}">
                                 <span class="rpg-tile-check">✓</span>
                                 <div class="rpg-tile-title">${o.name}</div>
-                                <div class="rpg-tile-sub">${formatDirBStatSub(o.statHint.split(' ')[0])}</div>
+                                <div class="rpg-tile-sub">${formatDirBStatTrend(o.statHint.split(' ')[0])}</div>
                                 <div class="rpg-tile-desc">${originDescs[o.id] || ''}</div>
                             </button>
                         `).join('')}
@@ -10068,7 +10185,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                             <button type="button" onclick="selectBackground('${b.id}')" class="rpg-tile ${b.id === window.selectedBackground ? 'is-selected' : ''}">
                                 <span class="rpg-tile-check">✓</span>
                                 <div class="rpg-tile-title">${cleanName(b.name)}</div>
-                                <div class="rpg-tile-sub">${formatDirBStatSub(b.statHint.split(' ')[0])}</div>
+                                <div class="rpg-tile-sub">${formatDirBStatTrend(b.statHint.split(' ')[0])}</div>
                                 <div class="rpg-tile-desc">${bgDescs[b.id] || ''}</div>
                             </button>
                         `).join('')}
@@ -10086,7 +10203,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                             <button type="button" onclick="selectMarital('${m.id}')" class="rpg-tile text-center ${m.id === window.selectedMarital ? 'is-selected' : ''}">
                                 <span class="rpg-tile-check">✓</span>
                                 <div class="rpg-tile-title">${m.name}</div>
-                                <div class="rpg-tile-sub">${formatDirBStatSub(m.statHint.split(' ')[0])}</div>
+                                <div class="rpg-tile-sub">${formatDirBStatTrend(m.statHint.split(' ')[0])}</div>
                                 <div class="rpg-tile-desc">${mDescs[m.id] || ''}</div>
                             </button>
                         `).join('')}
@@ -10095,10 +10212,10 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
             } else {
                 const curAge = parseInt(window.selectedAge || 30);
                 const tiers = [
-                    { age: 25, label: '青年熱血', range: '22–28歲', hint: '健康+9 · 體力上限高' },
-                    { age: 32, label: '壯年均衡', range: '29–39歲', hint: '健康+3 · 人際+3' },
-                    { age: 44, label: '中年沉穩', range: '40–49歲', hint: '靈命+6 · 資源+6' },
-                    { age: 54, label: '熟齡委身', range: '50–60歲', hint: '靈命+10 · 銀髮拄杖' }
+                    { age: 25, label: '青年熱血', range: '22–28歲', hint: '❤️↑ · 體力充沛' },
+                    { age: 32, label: '壯年均衡', range: '29–39歲', hint: '❤️↑ · 🤝↑ 均衡' },
+                    { age: 44, label: '中年沉穩', range: '40–49歲', hint: '🙏↑ · 💰↑ 穩重' },
+                    { age: 54, label: '熟齡委身', range: '50–60歲', hint: '🙏↑↑ · 銀髮拄杖' }
                 ];
                 const activeIdx = curAge <= 28 ? 0 : (curAge <= 39 ? 1 : (curAge <= 49 ? 2 : 3));
                 panel.innerHTML = `
@@ -10308,7 +10425,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                         <div class="rpg-slot-icon">${getLuggagePixelIconSvg(item.id)}</div>
                         <div class="min-w-0">
                             <div class="text-xs font-black text-[#221B15] truncate">${item.name} ${sInfo ? '<span class="text-[#2C5E4E] text-[10px]">★契合</span>' : ''}</div>
-                            <div class="text-[11px] font-bold text-[#8E5F24] truncate">${formatDirBStatSub(item.shortHint) || item.shortHint}</div>
+                            <div class="text-[11px] font-bold text-[#8E5F24] truncate">${formatDirBStatTrend(item.shortHint) || item.shortHint}</div>
                         </div>
                     </div>
                 `;
@@ -16190,6 +16307,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
         try { isElderLargeFont = localStorage.getItem('missionary_large_font_v1') === '1'; } catch (e) {}
 
         function syncElderFontUI() {
+            document.documentElement.classList.toggle('elder-xl-font', isElderLargeFont);
             document.body.classList.toggle('elder-xl-font', isElderLargeFont);
             const fBtn = document.getElementById('btn-font-size');
             if (fBtn) {
