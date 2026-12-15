@@ -491,6 +491,115 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
 .sm\:w-32{width:8rem}
 .sm\:w-72{width:18rem}
 }
+    
+        /* ========================================================
+           空間平衡優化 ＋ 大字版完整修復（選項、標題、徽章同步放大）
+           ======================================================== */
+        /* 讓像素場景在寬裕手機螢幕更有份量，減少文字壓迫感 */
+        body:not(.elder-xl-font) #field-rpg-canvas,
+        body:not(.elder-xl-font) #pre-street-canvas {
+            height: clamp(220px, 30dvh, 290px) !important;
+        }
+        @media (max-height: 760px) {
+            body:not(.elder-xl-font) #field-rpg-canvas,
+            body:not(.elder-xl-font) #pre-street-canvas {
+                height: clamp(172px, 25dvh, 224px) !important;
+            }
+        }
+        @media (max-height: 660px) {
+            body:not(.elder-xl-font) #field-rpg-canvas,
+            body:not(.elder-xl-font) #pre-street-canvas {
+                height: 148px !important;
+            }
+        }
+
+        /* 消除故事卡中間過大的留白斷層，讓敘事與選項自然銜接並置中呼吸 */
+        .dirb-story-card {
+            justify-content: center !important;
+            gap: 14px !important;
+            padding: 18px 16px 16px !important;
+        }
+        .dirb-story-card h3 {
+            font-size: 21px;
+            line-height: 1.32;
+            margin-bottom: 6px;
+        }
+        .dirb-story-card > div > p {
+            font-size: 15.5px;
+            line-height: 1.58;
+        }
+        .dirb-choice-divider {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 2px 0 -4px;
+            color: #A08F7D;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+        }
+        .dirb-choice-divider::before,
+        .dirb-choice-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(160, 143, 125, 0.35), transparent);
+        }
+        .dirb-opt-btn {
+            padding: 13px 14px !important;
+            border-radius: 16px !important;
+        }
+
+        /* 大字版：全面同步放大故事標題、內文、下方所有選項標題／數值趨勢／徽章／鎖定提示 */
+        body.elder-xl-font #field-rpg-canvas,
+        body.elder-xl-font #pre-street-canvas {
+            height: clamp(164px, 22dvh, 210px) !important;
+        }
+        body.elder-xl-font .dirb-story-card {
+            justify-content: flex-start !important;
+            gap: 12px !important;
+            padding: 16px 15px !important;
+            overflow-y: auto !important;
+        }
+        body.elder-xl-font #game-container .dirb-story-card h3 {
+            font-size: 25px !important;
+            line-height: 1.3 !important;
+        }
+        body.elder-xl-font #game-container .dirb-story-card p:not(.dirb-opt-title):not(.dirb-lock-hint) {
+            font-size: 18.5px !important;
+            line-height: 1.56 !important;
+        }
+        body.elder-xl-font #game-container .dirb-choice-divider {
+            font-size: 13.5px !important;
+        }
+        body.elder-xl-font #game-container .dirb-opt-btn {
+            padding: 14px 14px !important;
+            gap: 10px !important;
+        }
+        body.elder-xl-font #game-container .dirb-opt-title,
+        body.elder-xl-font #game-container .dirb-opt-btn .dirb-opt-title,
+        body.elder-xl-font #game-container .text-\[14px\],
+        body.elder-xl-font #game-container .text-\[14\.5px\],
+        body.elder-xl-font #game-container .text-\[15px\],
+        body.elder-xl-font #game-container .text-\[15\.5px\] {
+            font-size: 19.5px !important;
+            line-height: 1.38 !important;
+        }
+        body.elder-xl-font #game-container .dirb-opt-sub,
+        body.elder-xl-font #game-container .dirb-opt-sub span {
+            font-size: 14.5px !important;
+            line-height: 1.45 !important;
+        }
+        body.elder-xl-font #game-container .dirb-rate,
+        body.elder-xl-font #game-container .dirb-lock-badge {
+            font-size: 14px !important;
+            padding: 5px 11px !important;
+        }
+        body.elder-xl-font #game-container .dirb-lock-hint {
+            font-size: 13.5px !important;
+            line-height: 1.45 !important;
+        }
+
     </style>
     <!-- Tailwind CSS CDN（在線增強，離線時自動靜默退回上方內嵌樣式） -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -2113,7 +2222,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
             animation: itemFloatUp 1.5s ease-out infinite;
         }
 
-        /* 長輩友善「一鍵特大字」全面放大模式（使用 #game-container 高權重確保全頁、彈窗、抽屜、選角、裝備、圖鑑、總結全部同步放大） */
+        /* 大字版「一鍵放大」全面放大模式（使用 #game-container 高權重確保全頁、彈窗、抽屜、選角、裝備、圖鑑、總結全部同步放大） */
         body.elder-xl-font #game-container .text-\[10px\],
         body.elder-xl-font #game-container .text-\[10\.5px\],
         body.elder-xl-font .dirb-drawer-sheet .text-\[10px\],
@@ -2280,7 +2389,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
 </head>
 <body class="h-[100dvh] w-screen flex items-center justify-center text-ink-900 antialiased p-0 sm:p-2 select-none overflow-hidden">
 
-    <!-- 主模擬器容器 (長輩特大字體・手機單頁免捲動架構) -->
+    <!-- 主模擬器容器 (大字版支援・手機單頁免捲動架構) -->
     <div id="game-container" class="w-full max-w-md h-full sm:h-[96vh] sm:max-h-[880px] vintage-map-bg sm:border-2 border-cream-300 sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden relative">
 
         <!-- 復古淺色世界地圖與航海羅盤 SVG 浮水印層 -->
@@ -2314,7 +2423,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 <h1 class="serif-font font-black text-[15px] sm:text-lg tracking-wide text-[#221B15] whitespace-nowrap">宣教人生</h1>
             </div>
             <div class="flex items-center gap-1.5 flex-shrink-0">
-                <button id="btn-font-size" onclick="toggleElderLargeFont()" class="hdr-pill-btn rounded-xl bg-white hover:bg-[#FBF9F4] border border-[#E6DEC8] text-[#5F5347] transition font-bold whitespace-nowrap" title="切換特大字體">大字</button>
+                <button id="btn-font-size" onclick="toggleElderLargeFont()" class="hdr-pill-btn rounded-xl bg-white hover:bg-[#FBF9F4] border border-[#E6DEC8] text-[#5F5347] transition font-bold whitespace-nowrap" title="切換大字版">大字版</button>
                 <button id="btn-sound" onclick="toggleAudio()" class="w-7 h-7 rounded-xl bg-white hover:bg-[#FBF9F4] border border-[#E6DEC8] text-[#5F5347] flex items-center justify-center text-xs transition flex-shrink-0" title="切換音效">
                     <span id="sound-icon">🔊</span>
                 </button>
@@ -10135,10 +10244,10 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 return `
                     <div class="w-full text-left p-2.5 rounded-2xl bg-cream-100 border-2 border-cream-300 opacity-65 cursor-not-allowed" title="${gateWhy || lockReasons.join('｜')}">
                         <div class="flex items-center justify-between gap-1.5 flex-wrap">
-                            <p class="text-sm sm:text-base font-bold text-ink-500 leading-snug">🔒 ${opt.text}</p>
-                            <span class="text-xs font-black bg-rose-100 text-coral-600 px-2.5 py-0.5 rounded-full border border-coral-500">${lockReasons.join('｜')}</span>
+                            <p class="dirb-opt-title text-sm sm:text-base font-bold text-ink-500 leading-snug">🔒 ${opt.text}</p>
+                            <span class="dirb-lock-badge text-xs font-black bg-rose-100 text-coral-600 px-2.5 py-0.5 rounded-full border border-coral-500">${lockReasons.join('｜')}</span>
                         </div>
-                        ${gateWhy ? `<p class="text-[11px] font-medium text-ink-400 mt-1">因目前狀態未足：${gateWhy}（可先透過行囊工具或休養調整數值）</p>` : ''}
+                        ${gateWhy ? `<p class="dirb-lock-hint text-[11px] font-medium text-ink-400 mt-1">因目前狀態未足：${gateWhy}（可先透過行囊工具或休養調整數值）</p>` : ''}
                     </div>
                 `;
             }
@@ -10167,7 +10276,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
             return `
                 <button onclick="resolveOptionWithRoll(${idx}, '${stageContext}')" class="dirb-opt-btn ${btnMod}">
                     <div class="flex flex-col gap-0.5 min-w-0 flex-1">
-                        <span class="text-[14.5px] sm:text-[15px] font-bold text-[#221B15] leading-snug">${cleanOptText || opt.text}</span>
+                        <span class="dirb-opt-title text-[15px] sm:text-[15.5px] font-bold text-[#221B15] leading-snug">${cleanOptText || opt.text}</span>
                         ${trendHtml ? `<span class="dirb-opt-sub text-[11px] font-bold" style="display:flex;flex-wrap:wrap;align-items:center;line-height:1.35;">${trendHtml}</span>` : ''}
                     </div>
                     <span class="dirb-rate ${rateCls}">${badgeLabel}</span>${metGateTags.length ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">${metGateTags.join(" ")}</span>` : ""}
@@ -11771,7 +11880,8 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                     <h3 class="serif-font text-xl font-black text-[#221B15] leading-snug mb-1.5">${cleanTitle || stage.title}</h3>
                     <p class="text-sm text-[#5F5347] leading-relaxed font-medium">${stage.desc}</p>
                 </div>
-                <div class="flex flex-col gap-2 mt-3.5 dirb-fade-in">
+                <div class="dirb-choice-divider"><span>你的抉擇</span></div>
+                <div class="flex flex-col gap-2.5 dirb-fade-in">
                     ${stage.options.map((opt, idx) => renderUniversalOptionButton(opt, idx, 'pre_field', stage)).join('')}
                 </div>
             `;
@@ -13984,7 +14094,8 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                     <h3 class="serif-font text-xl font-black ${isCrisis ? 'text-[#8C1D18]' : 'text-[#221B15]'} leading-snug mb-1.5">${cleanTitle || currentYearEvent.title}</h3>
                     <p class="text-sm ${isCrisis ? 'text-[#4A201D] font-bold' : 'text-[#5F5347] font-medium'} leading-relaxed">${currentYearEvent.desc}</p>
                 </div>
-                <div class="flex flex-col gap-2 mt-3.5 dirb-fade-in">
+                <div class="dirb-choice-divider"><span>你的抉擇</span></div>
+                <div class="flex flex-col gap-2.5 dirb-fade-in">
                     ${currentYearEvent.options.map((opt, idx) => renderUniversalOptionButton(opt, idx, 'field', currentYearEvent)).join('')}
                 </div>
             `;
@@ -17013,7 +17124,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
             document.body.classList.toggle('elder-xl-font', isElderLargeFont);
             const fBtn = document.getElementById('btn-font-size');
             if (fBtn) {
-                fBtn.textContent = isElderLargeFont ? '特大' : '大字';
+                fBtn.textContent = isElderLargeFont ? '大字版 ✓' : '大字版';
                 fBtn.className = isElderLargeFont
                     ? 'hdr-pill-btn rounded-xl bg-[#2C5E4E] text-[#FAF6EE] border border-[#1E4438] transition font-bold whitespace-nowrap'
                     : 'hdr-pill-btn rounded-xl bg-white hover:bg-[#FBF9F4] border border-[#E6DEC8] text-[#5F5347] transition font-bold whitespace-nowrap';
@@ -17025,7 +17136,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
             isElderLargeFont = !isElderLargeFont;
             try { localStorage.setItem('missionary_large_font_v1', isElderLargeFont ? '1' : '0'); } catch (e) {}
             syncElderFontUI();
-            triggerToast(isElderLargeFont ? '已開啟長輩特大字模式' : '已切換為標準字體大小', '👓');
+            triggerToast(isElderLargeFont ? '已開啟大字版' : '已切換為標準版', '👓');
         }
 
         // 啟動遊戲：先進入開場動畫首幀待命畫面，按「開始」播放完畢後自動進入創角首頁
