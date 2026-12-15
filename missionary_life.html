@@ -6870,38 +6870,39 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 },
                 {
                     id: "mon_caste",
-                    title: "🪷 達利特孩童被拒入學",
-                    desc: "底層種姓（達利特）貧童因傳統被禁止入學讀書。",
+                    title: "📚 女童因重男輕女被拒入學",
+                    desc: "村裡重男輕女，女童被禁止入學讀書。",
                     options: [
                         {
-                            text: "🏫 椰林下開辦免費海灘識字班",
+                            text: "🏫 椰林下開辦免費女子識字班",
                             statPreview: "🙏+18 ❤️-10 💰-10",
                             apply(p) {
                                 p.faith += 18; p.resilience -= 10; p.resources -= 10; p.soulsBaptized += 6; p.disciplesMade += 4;
                                 queueEchoEvent(p, 'echo_mon_caste_graduates', 3);
-                                return "貧童父母含淚：「只有耶穌看我們是寶貝兒女！」✨";
+                                return "女童父母含淚：「只有耶穌看我們的女兒一樣寶貴！」✨";
                             }
                         },
                         {
-                            text: "🤝 訪長老見證神前人人平等",
+                            text: "🤝 訪長老見證神前男女平等",
                             statPreview: "🙏+14 ❤️-12 💰-4",
                             apply(p) {
                                 p.faith += 14; p.resilience -= 12; p.resources -= 4; p.soulsBaptized += 4;
-                                return "長老態度軟化，默許貧童在教會學堂安心讀書！";
+                                return "長老態度軟化，默許村裡女童到教會學堂安心讀書！";
                             }
                         },
                         {
                             id: "faith_check_mon_caste",
                             isFaithCheck: true,
-                            text: "🙏【信心】辦愛筵邀不同種姓同席",
+                            text: "🙏【信心】辦婦女讀經見證會邀家長同席",
                             statPreview: "🙏+16 ❤️-8 💰-8 🤝+18",
                             onSuccess(p) {
-                                p.faith += 16; p.resilience -= 8; p.resources -= 8; p.trust += 18; p.soulsBaptized += 6; p.disciplesMade += 4;
-                                return "幾位開明長輩願意坐下同桌，撕開種姓高牆第一道裂縫！";
+                                p.faith += 16; p.resilience -= 8; p.resources -= 8; p.trust += 18; p.soulsBaptized += 8; p.disciplesMade += 4;
+                                queueEchoEvent(p, 'echo_mon_caste_graduates', 3);
+                                return "幾位開明父母看見女兒朗讀聖經深受感動，開始送女兒上學！";
                             },
-                            onFailure(p) {
-                                p.faith -= 8; p.resilience -= 16; p.resources -= 12; p.trust -= 15;
-                                return "長老怒掀愛筵封學堂罰款，貧民卻步！";
+                            onFail(p) {
+                                p.faith += 6; p.resilience -= 10; p.resources -= 8; p.trust += 4;
+                                return "保守長輩仍面露猶豫，但幾位母親私下約好帶女兒來讀書。";
                             }
                         }
                     ]
@@ -7035,11 +7036,11 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                             }
                         },
                         {
-                            text: "🩹 帶藥探望雙方傷者並代禱",
-                            statPreview: "🙏+18 ❤️-6 🤝+14 💰-6",
+                            text: "🙏 避免介入本地糾紛，留守為雙方平安代禱",
+                            statPreview: "🙏+14 ❤️+10 🤝-4",
                             apply(p) {
-                                p.faith += 18; p.resilience -= 6; p.trust += 14; p.resources -= 6; p.soulsBaptized += 6;
-                                return "無私包紮感動雙方家庭，眾人放下魚叉重歸和睦！";
+                                p.faith += 14; p.resilience += 10; p.trust -= 4; p.soulsBaptized += 2;
+                                return "你守住外來宣教士的界線避免越權介入，在禱告與中立見證中靜待和解契機。";
                             }
                         }
                     ]
@@ -7072,6 +7073,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
             },
             {
                 id: "trial_money",
+                match(p) { return !["amazon_tribe", "levant_camp"].includes(p.field.id); },
                 title: "💰 權貴富商附帶條件捐款",
                 desc: "地方富商願捐建堂費，條件是刻名表揚且別過問他剝削工人的生意。",
                 options: [
@@ -7163,7 +7165,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
             },
             {
                 id: "persecution_raid",
-                match(p) { return !p.field || p.field.id !== 'tokyo_urban'; },
+                match(p) { return !["mekong", "amazon_tribe", "tokyo_urban"].includes(p.field.id); },
                 title: "🚓 警察包圍聚會盤問",
                 desc: "主日聚會遭警車包圍，盤問聚會名單與背景。",
                 options: [
@@ -7191,7 +7193,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 desc: "連年勞累，聽見鄰舍敲門便心煩。",
                 options: [
                         {
-                            text: "🌿 承認軟弱，赴山間退修兩週",
+                            text: "🌿 承認軟弱，赴安靜營地退修兩週",
                             statPreview: "🙏+16 ❤️+15 💰-8",
                             apply(p) { p.faith += 16; p.resilience += 15; p.resources -= 8; return "在主裡安歇得力，睡眠與笑容都重回你臉上！"; }
                         },
@@ -7210,7 +7212,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
             },
             {
                 id: "bible_translation_milestone",
-                match(p) { return !p.field || p.field.id !== 'tokyo_urban'; },
+                match(p) { return !["tokyo_urban", "levant_camp"].includes(p.field.id); },
                 title: "📖 母語聖經初稿完成",
                 desc: "母語福音書完稿，亟需印刷與識字班。",
                 options: [
@@ -7324,11 +7326,11 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 desc: "母會換屆經濟低迷，明年支持減三成。",
                 options: [
                     {
-                        text: "🎨 寄不露臉手繪故事與匿名音頻",
-                        statPreview: "🙏+12 ❤️-6 🤝+14 💰+10",
+                        text: "📞 親自視訊約見新任差傳執事，重新分享異象",
+                        statPreview: "🙏+12 ❤️-6 🤝+16 💰+10",
                         apply(p) {
-                            p.faith += 12; p.resilience -= 6; p.trust += 14; p.resources += 10; p.disciplesMade += 2;
-                            return "守住當地安全與私隱，真摯家書仍補上大半缺口！";
+                            p.faith += 12; p.resilience -= 6; p.trust += 16; p.resources += 10; p.disciplesMade += 2;
+                            return "坦誠交流令新執事班底重新認識工場需要，答應分階段恢復支持！";
                         }
                     },
                     {
@@ -7423,7 +7425,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
             },
             {
                 id: "rice_christians_storm",
-                match(p) { return p.yearOnField >= 4; },
+                match(p) { return p.field.id !== "tokyo_urban"; },
                 title: "🍚 停援風暴：真心定為物資？",
                 desc: "基地逐步收縮免費物資推動自立，聚會人數竟驟減一半！",
                 options: [
@@ -7558,6 +7560,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
         const RARE_CRISIS_EVENTS = [
             {
                 id: "crisis_earthquake",
+                match(p) { return !["amazon_tribe", "siberia", "north_africa"].includes(p.field.id); },
                 isRareCrisis: true,
                 crisisTag: "特大天災 · 極稀有突發",
                 title: "🌋 7.8級超級大地震",
@@ -7592,6 +7595,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
             },
             {
                 id: "crisis_embezzlement",
+                match(p) { return !["mekong", "amazon_tribe"].includes(p.field.id); },
                 isRareCrisis: true,
                 crisisTag: "內部背叛 · 極稀有突發",
                 title: "💸 信任同工捲款潛逃",
@@ -7667,6 +7671,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
             },
             {
                 id: "crisis_arson",
+                match(p) { return p.field.id !== "tokyo_urban"; },
                 isRareCrisis: true,
                 crisisTag: "惡意縱火 · 極稀有突發",
                 title: "🔥 基地與堂會遭縱火",
@@ -7733,12 +7738,118 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                         }
                     }
                 ]
+            },
+            {
+                id: "crisis_amazon_flood",
+                match(p) { return p.field.id === "amazon_tribe"; },
+                isRareCrisis: true,
+                crisisTag: "雨林特大洪災 · 極稀有突發",
+                title: "🌊 百年特大洪災淹沒村落",
+                desc: "連月豪雨令河水暴漲數米，沿河吊腳屋與糧倉全遭沖毀！",
+                options: [
+                    {
+                        text: "🛶 駕獨木舟連夜疏散老弱到高地",
+                        statPreview: "❤️-22 💰-18 🙏+14 🤝+18",
+                        apply(p) {
+                            p.resilience -= 22; p.resources -= 18; p.faith += 14; p.trust += 18; p.soulsBaptized += 8;
+                            awardBadge("🌊", "患難庇護");
+                            return "筋疲力盡護送全村老小登上高地，災後族人含淚緊緊相守！";
+                        }
+                    },
+                    {
+                        text: "💰 傾盡積蓄託上游急運乾糧與淨水片",
+                        statPreview: "💰-26 ❤️-12 🙏+10 🤝+14",
+                        apply(p) {
+                            p.resources -= 26; p.resilience -= 12; p.faith += 10; p.trust += 14;
+                            return "積蓄幾乎歸零，救命乾糧卻保住部落老弱熬過洪峰！";
+                        }
+                    },
+                    {
+                        text: "⛺ 暫退上游安全站，待退水後返村重建",
+                        statPreview: "❤️+8 💰+4 🤝-10",
+                        apply(p) {
+                            p.resilience += 8; p.resources += 4; p.trust -= 10;
+                            return "安全暫避保住團隊與醫療箱，退水後需加倍心力修補信任。";
+                        }
+                    }
+                ]
+            },
+            {
+                id: "crisis_siberia_blizzard",
+                match(p) { return p.field.id === "siberia"; },
+                isRareCrisis: true,
+                crisisTag: "極地極端暴雪 · 極稀有突發",
+                title: "❄️ 零下五十度暴雪斷聯",
+                desc: "百年極寒暴雪封鎖鐵路與公路，全鎮斷電斷暖、長者險些失溫！",
+                options: [
+                    {
+                        text: "🔥 燒盡基地木柴開放暖爐屋收容長者",
+                        statPreview: "❤️-22 💰-20 🙏+14 🤝+18",
+                        apply(p) {
+                            p.resilience -= 22; p.resources -= 20; p.faith += 14; p.trust += 18; p.soulsBaptized += 6;
+                            awardBadge("❄️", "極地火種");
+                            return "凍傷雙手劈柴添火，這間木屋成了全鎮最暖的避風港！";
+                        }
+                    },
+                    {
+                        text: "💰 高價搶購柴油發電機與煤油分派各戶",
+                        statPreview: "💰-28 ❤️-12 🙏+10 🤝+14",
+                        apply(p) {
+                            p.resources -= 28; p.resilience -= 12; p.faith += 10; p.trust += 14;
+                            return "經費瞬間見底，但發電機與煤油救回數十戶家庭！";
+                        }
+                    },
+                    {
+                        text: "🚂 乘最後一班清雪列車暫撤省城",
+                        statPreview: "❤️+8 💰+4 🤝-12",
+                        apply(p) {
+                            p.resilience += 8; p.resources += 4; p.trust -= 12;
+                            return "安全撤離避過極寒，春暖重返時仍需時間重建信任。";
+                        }
+                    }
+                ]
+            },
+            {
+                id: "crisis_desert_drought",
+                match(p) { return p.field.id === "north_africa"; },
+                isRareCrisis: true,
+                crisisTag: "大漠百年旱災 · 極稀有突發",
+                title: "🏜️ 百年旱災與特大沙暴",
+                desc: "綠洲古井全數乾涸、黑沙暴連吹三日，牲畜倒斃、糧水告急！",
+                options: [
+                    {
+                        text: "💧 冒沙暴駕車跨省運水，優先分給婦孺",
+                        statPreview: "❤️-22 💰-20 🙏+14 🤝+18",
+                        apply(p) {
+                            p.resilience -= 22; p.resources -= 20; p.faith += 14; p.trust += 18; p.soulsBaptized += 6;
+                            awardBadge("🏜️", "沙漠之友");
+                            return "滿身黃沙送回救命清水，鄰居含淚說你活出了真神的憐憫！";
+                        }
+                    },
+                    {
+                        text: "💰 傾盡積蓄資助鑿深水機井解全村之渴",
+                        statPreview: "💰-28 ❤️-10 🙏+12 🤝+16",
+                        apply(p) {
+                            p.resources -= 28; p.resilience -= 10; p.faith += 12; p.trust += 16;
+                            return "積蓄耗盡之際清泉終湧出，全綠洲見證活水恩典！";
+                        }
+                    },
+                    {
+                        text: "🚗 暫撤沿海城市休整，遠距匯款支援",
+                        statPreview: "❤️+8 💰-6 🤝-10",
+                        apply(p) {
+                            p.resilience += 8; p.resources -= 6; p.trust -= 10;
+                            return "保住團隊健康，待旱情緩解後再返綠洲修補情誼。";
+                        }
+                    }
+                ]
             }
         ];
 
         const MARTYRDOM_CRISIS_EVENTS = [
             {
                 id: "crisis_martyrdom",
+                match(p) { return p.field.id !== "tokyo_urban"; },
                 isRareCrisis: true,
                 isMartyrdomEvent: true,
                 crisisTag: "極稀有 · 深夜逼迫",
@@ -7784,6 +7895,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
             },
             {
                 id: "crisis_martyr_shipwreck",
+                match(p) { return ["monsoon_island", "amazon_tribe"].includes(p.field.id); },
                 isRareCrisis: true,
                 isMartyrdomEvent: true,
                 crisisTag: "極稀有 · 怒海捨己",
@@ -7831,6 +7943,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
             },
             {
                 id: "crisis_martyr_trial",
+                match(p) { return p.field.id !== "tokyo_urban"; },
                 isRareCrisis: true,
                 isMartyrdomEvent: true,
                 crisisTag: "極稀有 · 廣場審判",
@@ -7869,6 +7982,50 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                         apply(p) {
                             p.resilience += 8; p.faith += 4; p.resources -= 10; p.trust -= 10;
                             return "你如保羅般連夜離城保命，保存力量在他處繼續見證。";
+                        }
+                    }
+                ]
+            },
+            {
+                id: "crisis_martyr_quake_rescue",
+                match(p) { return p.field.id === "tokyo_urban"; },
+                isRareCrisis: true,
+                isMartyrdomEvent: true,
+                crisisTag: "極稀有 · 強震捨己",
+                title: "🔥 強震火場・逆行救人",
+                desc: "東京特大強震引發商廈起火，兩位獨居長輩受困濃煙之中！",
+                options: [
+                    {
+                        text: "🕯️ 折返火場護送長輩脫險，自己被瓦礫困住",
+                        statPreview: "捨己為羊 · 直達殉道結局",
+                        isMartyrChoice: true,
+                        apply(p) {
+                            p.soulsBaptized += 22; p.churchesPlanted += 1;
+                            awardBadge("🐑", "捨己為羊");
+                            return "長輩獲救後痛哭見證你的愛，全社區在震後敞開心門認識主。";
+                        }
+                    },
+                    {
+                        text: "🙏【信心】濕毛巾掩口衝入濃煙，憑信引路搶救",
+                        isFaithCheck: true,
+                        statPreview: "22% 奇蹟脫險 · 78% 殉道結局",
+                        isMartyrRiskChoice: true,
+                        onSuccess(p) {
+                            p.faith += 18; p.trust += 18; p.soulsBaptized += 12;
+                            awardBadge("✨", "死裡逃生");
+                            return "消防員於千鈞一髮破牆而入，你們全數生還，震驚整個社區！";
+                        },
+                        onFail(p) {
+                            p.soulsBaptized += 18;
+                            return "你把最後一口清氣讓給長輩，在火光中安息主懷，見證永留東京。";
+                        }
+                    },
+                    {
+                        text: "🏃 聽從消防廣播撤離現場，在封鎖線外代禱",
+                        statPreview: "❤️+8 🙏+4 🤝-10",
+                        apply(p) {
+                            p.resilience += 8; p.faith += 4; p.trust -= 10;
+                            return "你遵從防災指示安全撤離，在封鎖線外流淚守望並參與災後關懷。";
                         }
                     }
                 ]
@@ -8156,13 +8313,13 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                         }
                     },
                     {
-                        text: "🫖 作泡茶長輩，受邀才勉勵",
-                        statPreview: "🙏+14 ❤️+14 🤝+16",
+                        text: "🌱 放手交棒舊堂，轉往鄰區開拓植新堂",
+                        statPreview: "🙏+16 ❤️-8 🤝+14 💰-10",
                         apply(p) {
-                            p.faith += 14; p.resilience += 14; p.trust += 16;
-                            p.disciplesMade += 3;
-                            p.legacyProgress = Math.min(100, (p.legacyProgress || 60) + 12);
-                            return "小屋茶桌成了年輕傳道安心避風港，親如家人！";
+                            p.faith += 16; p.resilience -= 8; p.trust += 14; p.resources -= 10;
+                            p.churchesPlanted += 1; p.disciplesMade += 4;
+                            p.legacyProgress = Math.min(100, (p.legacyProgress || 60) + 15);
+                            return "你不戀棧舊堂權柄，反而以身作則往未得之處再植新堂，激勵全堂年輕同工！";
                         }
                     },
                     {
@@ -9425,7 +9582,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
             const evId = (stageObj && stageObj.id) || '';
             // 因果回響收割、生命最後遺願、下半場最終使命方向、傾囊奉獻選項屬於必成事件 (100%)
             if (opt.isMartyrChoice) { return { rate: 100, failRate: 0, factorLabel: '🕯️ 至死忠心', govStat: 'faith', isDeterministic: true }; }
-            if (opt.isMartyrRiskChoice) { return { rate: 22, failRate: 78, factorLabel: '極低奇蹟機率', govStat: 'faith' }; }
+            if (opt.isMartyrRiskChoice) { return { rate: 22, failRate: 78, factorLabel: '極低奇蹟機率 · 固定 22%', govStat: 'faith' }; }
             if (evId.startsWith('echo_') || evId === 'stay_final_will' || (stageObj && stageObj.isFinalChoice) || opt.isBurnOption) {
                 return { rate: 100, failRate: 0, factorLabel: opt.isBurnOption ? '🔥傾囊必成' : '恩典必成', govStat: 'faith', isDeterministic: true };
             }
@@ -9435,65 +9592,21 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 return { rate: 100, failRate: 0, factorLabel: '⚡ 現實捷徑（100%必成，需付代價）', govStat: 'faith', isCompromise: true, isDeterministic: true };
             }
 
-            const caps = getStatCaps(p);
-            const rawFaith = (p && p.faith) || 32;
-            const rawRes = (p && p.resilience) || 50;
-            const rawMoney = (p && p.resources) || 34;
-            const rawTrust = (p && p.trust) || 24;
-
-            // 融合當前值與上限達成率（讓前期 60 上限內也有清晰成就感，後期突破 90/100 更穩健）
-            const eff = (val, cap) => Math.round(val * 0.45 + (val / Math.max(1, cap)) * 55);
-            const faith = eff(rawFaith, caps.faith);
-            const res = eff(rawRes, caps.resilience);
-            const money = eff(rawMoney, caps.resources);
-            const trust = eff(rawTrust, caps.trust);
-
-            // 1. 特殊強項或高信任解鎖選項：高把握（85% ～ 94%）
+            // 【修訂】成功率不再與人物數值掛鈎，全部改為固定機率
+            // 1. 特殊強項選項：固定高把握 88%
             if (opt.isSpecial) {
-                const avg = Math.round((faith + res + trust) / 3);
-                const rate = Math.min(94, Math.max(85, 76 + Math.round(avg * 0.18)));
-                return { rate, failRate: 100 - rate, factorLabel: '🌟專長加成', govStat: 'faith' };
+                return { rate: 88, failRate: 12, factorLabel: '🌟專長選項 · 固定 88%', govStat: 'faith' };
             }
 
-            // 2. 🙏 信心仰望突破選項：順服呼召者額外享有 +8% 恩典同在加成！
+            // 2. 🙏 信心仰望突破選項：固定 65%（順服呼召者固定 +8% ➔ 73%），不與數值掛鈎
             if (opt.isFaithCheck) {
                 const callBonus = (p && p.isObedientCalling) ? 8 : 0;
-                const rate = Math.min(86, Math.max(42, Math.round(20 + faith * 0.38 + trust * 0.22 + callBonus)));
-                return { rate, failRate: 100 - rate, factorLabel: callBonus ? '🕊️呼召同在 +8%' : '看🙏靈命+🤝人際', govStat: 'faith' };
+                const rate = 65 + callBonus;
+                return { rate, failRate: 100 - rate, factorLabel: callBonus ? '🕊️呼召同在 · 固定 73%' : '🙏憑信跨步 · 固定 65%', govStat: 'faith' };
             }
 
-            // 3. 一般選項：自動判定該選項主要考驗哪一項能力（🙏靈命 / ❤️健康 / 💰資源 / 🤝人際）
-            let govStat = 'faith';
-            let factorLabel = '看🙏靈命';
-            let statVal = faith;
-
-            if (/買|出資|捐|經費|支票|高薪|錢|顧問|咖啡|合作社|烘焙|儲蓄|糧倉|毛毯|免費|寄宿|印刷|學堂/.test(opt.text || '') || (opt.statPreview && /💰-\d+/.test(opt.statPreview) && idx === 1)) {
-                govStat = 'resources';
-                factorLabel = '看💰資源';
-                statVal = money;
-            } else if (/拜訪|茶|宴|鄰居|酋長|街坊|球賽|長老|合作|交棒|請教|互助|朗讀|聯/.test(opt.text || '') || (opt.statPreview && /🤝\+\d+/.test(opt.statPreview) && idx === 2)) {
-                govStat = 'trust';
-                factorLabel = '看🤝人際';
-                statVal = trust;
-            } else if (/背|走|熬|露營|體能|劈柴|救|修補|守夜|烤|探訪|陪伴|調養|休養|自學|醫院|訓練/.test(opt.text || '') || (opt.statPreview && /❤️-\d+/.test(opt.statPreview))) {
-                govStat = 'resilience';
-                factorLabel = '看❤️健康';
-                statVal = res;
-            } else if (idx === 1) {
-                govStat = 'resilience';
-                factorLabel = '看❤️健康';
-                statVal = res;
-            } else if (idx === 2) {
-                govStat = 'resources';
-                factorLabel = '看💰資源';
-                statVal = money;
-            }
-
-            // 一般選項基礎成功率：初始約 68% ～ 84%（隨能力與人際提升最高可達 92%）
-            const baseOffset = (idx === 0) ? 47 : 51;
-            const trustBonus = (stageContext === 'field') ? Math.round(trust * 0.10) : 3;
-            const rate = Math.min(92, Math.max(58, Math.round(baseOffset + statVal * 0.36 + trustBonus)));
-            return { rate, failRate: 100 - rate, factorLabel, govStat };
+            // 3. 一般選項：固定 78%，完全不受人物數值高低影響
+            return { rate: 78, failRate: 22, factorLabel: '固定機率 · 不與數值掛鈎', govStat: 'faith' };
         }
 
         // 當一般選項判定「失敗」時的真實宣教挫折懲罰與敘事生成（配合動態上限適度扣減，避免開荒期一擊斃命）
@@ -9882,37 +9995,150 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
             if (el) el.remove();
         }
 
-        // 統一渲染帶有「🎯 成功 X% · 失敗 Y%」與預兆標籤的選項按鈕
-        function renderUniversalOptionButton(opt, idx, stageContext, stageObj) {
+        // 個人數值選項門檻系統：當對應四維數值未達門檻時，該高門檻選項會顯示鎖定無法選取（每則事件均保留至少 1 個無門檻保底選項，絕不卡關）
+        const OPTION_STAT_GATES = [
+            // 💰 資源門檻（14 項）
+            { match: '先一起實地考察工場兩週', minStats: { resources: 28 }, why: '實地考察需旅費儲備' },
+            { match: '辦咖啡合作社，帶少年改種咖啡', minStats: { resources: 32 }, why: '開辦合作社需啟動經費' },
+            { match: '引太陽能滴灌擴建水源', minStats: { resources: 35 }, why: '太陽能設備成本高昂' },
+            { match: '買毛毯煤油開放住所收容', minStats: { resources: 35 }, why: '緊急採購大批冬衣煤油' },
+            { match: '籌設醫療快艇支援外島急症', minStats: { resources: 35 }, why: '購置及維修醫療快艇' },
+            { match: '洗禮交同工，急飛返鄉陪父', minStats: { resources: 32 }, why: '臨時長途機票所費不菲' },
+            { match: '印母語聖經，兼辦夜校識字', minStats: { resources: 30 }, why: '印刷與夜校需經費支援' },
+            { match: '資助本地領袖赴神學院深造', minStats: { resources: 34 }, why: '全額神學進修獎學金' },
+            { match: '傾盡積蓄搶購糧水帳篷賑災', minStats: { resources: 38 }, why: '災後緊急採購大批物資' },
+            { match: '動用積蓄跨省化療休養一年', minStats: { resources: 35 }, why: '跨省化療與一年休養費' },
+            { match: '高價搶購柴油發電機與煤油分派各戶', minStats: { resources: 38 }, why: '極寒天高價搶購發電設備' },
+            { match: '傾盡積蓄資助鑿深水機井解全村之渴', minStats: { resources: 38 }, why: '深水機井鑽探工程費' },
+            { match: '赴鄰國參加宣教士夫妻關顧退修一週', minStats: { resources: 30 }, why: '跨國夫妻退修旅費' },
+            { match: '捐養老積蓄作首筆差傳金', minStats: { resources: 30 }, why: '需有足夠養老儲備撥款' },
+
+            // ❤️ 身心門檻（13 項）
+            { match: '綁繩冒險涉水，護送產婦送醫', minStats: { resilience: 35 }, why: '急流涉水極耗體力' },
+            { match: '冒險收留，連夜轉移', minStats: { resilience: 35 }, why: '通宵高壓秘密轉移' },
+            { match: '徹夜照料餵藥，流淚為他代禱', minStats: { resilience: 34 }, why: '通宵看護極耗體能' },
+            { match: '站前線與盜木頭目談判', minStats: { resilience: 38 }, why: '正面對峙極高身心壓力' },
+            { match: '隨馴鹿隊北遷兩月邊走邊牧', minStats: { resilience: 36 }, why: '極地長途跋涉兩個月' },
+            { match: '駕艇救人架設雨水淨化系統', minStats: { resilience: 36 }, why: '風浪中駕艇搜救極耗體力' },
+            { match: '嚴密防疫留守陪伴街坊', minStats: { resilience: 35 }, why: '疫區留守需良好體力抗壓' },
+            { match: '衝入瓦礫救人，開基地避難', minStats: { resilience: 40 }, why: '餘震中徒手瓦礫搜救' },
+            { match: '冒煙衝火場，搶救聖經手稿', minStats: { resilience: 40 }, why: '衝入濃煙火場極度耗神' },
+            { match: '配合衛生部門設防護站照料病者', minStats: { resilience: 42 }, why: '封區高危照護極耗身心' },
+            { match: '駕獨木舟連夜疏散老弱到高地', minStats: { resilience: 40 }, why: '洪峰夜連夜划舟搜救' },
+            { match: '燒盡基地木柴開放暖爐屋收容長者', minStats: { resilience: 40 }, why: '極寒中劈柴守火整夜' },
+            { match: '冒沙暴駕車跨省運水，優先分給婦孺', minStats: { resilience: 40 }, why: '黑沙暴中長途駕車運水' },
+
+            // 🤝 信任門檻（9 項）
+            { match: '聯同村長成立巡守組防範毒販', minStats: { trust: 35 }, why: '須先獲村長與寨民信任' },
+            { match: '調解兩族合力清淤挖井', minStats: { trust: 38 }, why: '須獲兩族信任方能止息械鬥' },
+            { match: '促成兩族河畔和平盟約', minStats: { trust: 40 }, why: '須憑長期口碑斡旋世仇部落' },
+            { match: '邀各派長老見證帳篷畢業', minStats: { trust: 38 }, why: '須得各派長老信任方願出席' },
+            { match: '公開帳目由會友共同承擔續約', minStats: { trust: 38 }, why: '須與會友建立足夠信任同行' },
+            { match: '請老船長領航探訪偏遠部落', minStats: { trust: 35 }, why: '須獲老船長信任肯冒險領航' },
+            { match: '調停兩村長老促成輪流休漁', minStats: { trust: 40 }, why: '跨信仰調停須兩村敬重' },
+            { match: '立即放手交棒，成全大衛當家', minStats: { trust: 40 }, why: '須與本地同工建立深厚互信' },
+            { match: '請社區長輩與學校聯署申訴', minStats: { trust: 40 }, why: '須深耕社區方能發動聯署' },
+
+            // 🙏 靈命門檻（6 項）
+            { match: '讓出基地儲水分予老弱婦孺', minStats: { faith: 38 }, why: '酷暑捨己讓水需深厚愛心' },
+            { match: '為退休社區辦室樂感恩茶會', minStats: { faith: 36 }, why: '封閉都會見證需充足靈命底氣' },
+            { match: '跪下為襲擊者祝福', minStats: { faith: 45 }, why: '槍口下平靜祝福需堅定信心' },
+            { match: '死命托少年游向岸', minStats: { faith: 45 }, why: '怒海絕境憑信捨己托起少年' },
+            { match: '母語誦十架七言', minStats: { faith: 45 }, why: '廣場審判中憑信誦讀十架七言' },
+            { match: '濕毛巾掩口衝入濃煙，憑信引路搶救', minStats: { faith: 45 }, why: '烈火濃煙中憑信逆行救人' }
+        ];
+
+        const STAT_GATE_META = {
+            faith: { icon: '🙏', name: '靈命' },
+            resilience: { icon: '❤️', name: '身心' },
+            resources: { icon: '💰', name: '資源' },
+            trust: { icon: '🤝', name: '信任' }
+        };
+
+        function getOptionStatGate(opt) {
+            if (!opt) return null;
+            if (opt.minStats) return { minStats: opt.minStats, why: opt.lockHint || '' };
+            const txt = opt.text || '';
+            for (const rule of OPTION_STAT_GATES) {
+                if (txt.includes(rule.match)) return rule;
+            }
+            return null;
+        }
+
+        function evaluateOptionLockRaw(opt, p) {
             let isLocked = false;
             let lockReasons = [];
+            let metGateTags = [];
 
-            if (opt.isSpecial && opt.req) {
-                if (opt.req.type === 'background' && player.background.id !== opt.req.val) {
+            if (opt.isSpecial && opt.req && p) {
+                if (opt.req.type === 'background' && p.background && p.background.id !== opt.req.val) {
                     isLocked = true;
                     lockReasons.push(`需【${opt.req.label}】強項`);
-                } else if (opt.req.type === 'trust' && player.trust < opt.req.val) {
+                } else if (opt.req.type === 'trust' && (p.trust || 0) < opt.req.val) {
                     isLocked = true;
-                    lockReasons.push(`需【${opt.req.label}】(目前${player.trust})`);
+                    lockReasons.push(`需【${opt.req.label}】(目前${p.trust || 0})`);
                 }
             }
-            if (opt.isBurnOption && opt.costReq) {
-                if ((opt.costReq.faith || 0) > player.faith || (opt.costReq.resilience || 0) > player.resilience || (opt.costReq.resources || 0) > player.resources) {
+            if (opt.isBurnOption && opt.costReq && p) {
+                if ((opt.costReq.faith || 0) > (p.faith || 0) || (opt.costReq.resilience || 0) > (p.resilience || 0) || (opt.costReq.resources || 0) > (p.resources || 0)) {
                     isLocked = true;
                     lockReasons.push(`需 ${opt.costReq.label}`);
                 }
             }
+            const gate = getOptionStatGate(opt);
+            if (gate && gate.minStats && p) {
+                let gateFailed = false;
+                const reqParts = [];
+                for (const [k, minVal] of Object.entries(gate.minStats)) {
+                    const meta = STAT_GATE_META[k] || { icon: '', name: k };
+                    const cur = Math.round(p[k] || 0);
+                    reqParts.push(`${meta.icon}${meta.name}≥${minVal}`);
+                    if (cur < minVal) {
+                        gateFailed = true;
+                        lockReasons.push(`需 ${meta.icon}${meta.name} ≥ ${minVal}（目前 ${cur}）`);
+                    }
+                }
+                if (gateFailed) {
+                    isLocked = true;
+                } else if (reqParts.length > 0) {
+                    metGateTags.push(`🔓 已達門檻 ${reqParts.join(' ')}`);
+                }
+            }
+            return { isLocked, lockReasons, metGateTags, gate };
+        }
+
+        // 具備防卡關保底：若同一事件全部選項皆未達門檻，自動開放最後一個保底選項
+        function evaluateOptionLock(opt, idx, p, stageObj) {
+            const res = evaluateOptionLockRaw(opt, p);
+            if (!res.isLocked || !stageObj || !Array.isArray(stageObj.options) || stageObj.options.length === 0) {
+                return res;
+            }
+            const anyUnlocked = stageObj.options.some(o => !evaluateOptionLockRaw(o, p).isLocked);
+            if (!anyUnlocked && idx === stageObj.options.length - 1) {
+                return { isLocked: false, lockReasons: [], metGateTags: [], gate: res.gate };
+            }
+            return res;
+        }
+
+        // 統一渲染帶有「🎯 成功 X% · 失敗 Y%」與個人數值門檻狀態的選項按鈕
+        function renderUniversalOptionButton(opt, idx, stageContext, stageObj) {
+            const lockState = evaluateOptionLock(opt, idx, player, stageObj);
+            const isLocked = lockState.isLocked;
+            const lockReasons = lockState.lockReasons;
+            const metGateTags = lockState.metGateTags || [];
+            const gateWhy = (lockState.gate && lockState.gate.why) ? lockState.gate.why : '';
 
             if (isLocked) {
                 if (opt.isSpecial && stageObj && stageObj.options && stageObj.options.length >= 5) {
                     return '';
                 }
                 return `
-                    <div class="w-full text-left p-2.5 rounded-2xl bg-cream-100 border-2 border-cream-300 opacity-65 cursor-not-allowed">
+                    <div class="w-full text-left p-2.5 rounded-2xl bg-cream-100 border-2 border-cream-300 opacity-65 cursor-not-allowed" title="${gateWhy || lockReasons.join('｜')}">
                         <div class="flex items-center justify-between gap-1.5 flex-wrap">
                             <p class="text-sm sm:text-base font-bold text-ink-500 leading-snug">🔒 ${opt.text}</p>
                             <span class="text-xs font-black bg-rose-100 text-coral-600 px-2.5 py-0.5 rounded-full border border-coral-500">${lockReasons.join('｜')}</span>
                         </div>
+                        ${gateWhy ? `<p class="text-[11px] font-medium text-ink-400 mt-1">因目前狀態未足：${gateWhy}（可先透過行囊工具或休養調整數值）</p>` : ''}
                     </div>
                 `;
             }
@@ -9944,7 +10170,7 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                         <span class="text-[14.5px] sm:text-[15px] font-bold text-[#221B15] leading-snug">${cleanOptText || opt.text}</span>
                         ${trendHtml ? `<span class="dirb-opt-sub text-[11px] font-bold" style="display:flex;flex-wrap:wrap;align-items:center;line-height:1.35;">${trendHtml}</span>` : ''}
                     </div>
-                    <span class="dirb-rate ${rateCls}">${badgeLabel}</span>
+                    <span class="dirb-rate ${rateCls}">${badgeLabel}</span>${metGateTags.length ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">${metGateTags.join(" ")}</span>` : ""}
                 </button>
             `;
         }
@@ -9956,10 +10182,15 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
                 : (stageContext === 'post_field'
                     ? activePostFieldStages[postFieldStepIndex]
                     : (stageContext === 'stay_field'
-                        ? STAY_FIELD_STAGES[stayFieldStepIndex]
+                        ? getStayFieldStageForPlayer(stayFieldStepIndex, player)
                         : currentYearEvent));
 
             const opt = activeEv.options[optIdx] || activeEv.options[0];
+            const lockCheck = evaluateOptionLock(opt, optIdx, player, activeEv);
+            if (lockCheck.isLocked) {
+                playFx('danger');
+                return;
+            }
             const info = getOptionSuccessInfo(opt, optIdx, player, stageContext, activeEv);
 
             const roll = Math.floor(Math.random() * 100) + 1;
@@ -12128,13 +12359,14 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
             }
 
             // 極稀有突發事件判定（大幅增加挑戰性：地震／同工偷錢／癌症，及極低機率突發殉道！）
-            if (player.yearOnField >= 5 && !usedEventIds.includes('martyrdom_triggered') && Math.random() < 0.025) {
+            const eligibleMartyrdoms = MARTYRDOM_CRISIS_EVENTS.filter(c => typeof c.match !== 'function' || c.match(player));
+            if (player.yearOnField >= 5 && !usedEventIds.includes('martyrdom_triggered') && eligibleMartyrdoms.length > 0 && Math.random() < 0.025) {
                 usedEventIds.push('martyrdom_triggered');
-                currentYearEvent = MARTYRDOM_CRISIS_EVENTS[Math.floor(Math.random() * MARTYRDOM_CRISIS_EVENTS.length)];
+                currentYearEvent = eligibleMartyrdoms[Math.floor(Math.random() * eligibleMartyrdoms.length)];
                 renderDashboardView(true);
                 return;
             }
-            const unusedCrises = RARE_CRISIS_EVENTS.filter(c => !usedEventIds.includes(c.id));
+            const unusedCrises = RARE_CRISIS_EVENTS.filter(c => !usedEventIds.includes(c.id) && (typeof c.match !== 'function' || c.match(player)));
             if (player.yearOnField >= 3 && unusedCrises.length > 0 && Math.random() < 0.085) {
                 currentYearEvent = unusedCrises[Math.floor(Math.random() * unusedCrises.length)];
                 usedEventIds.push(currentYearEvent.id);
@@ -13012,8 +13244,47 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
             renderStayFieldStage();
         }
 
+        function getStayFieldStageForPlayer(idx, p) {
+            const baseStage = STAY_FIELD_STAGES[idx];
+            if (idx === 0 && p && p.field && ['levant_camp', 'tokyo_urban', 'siberia'].includes(p.field.id)) {
+                return {
+                    ...baseStage,
+                    title: "🎓 按立接班與本土門訓教材",
+                    desc: "年事已高，如何將教會與本土門訓神學教材交棒？",
+                    options: [
+                        {
+                            ...baseStage.options[0],
+                            text: "🔥【傾囊】捐資印本土門訓教材立接班",
+                            apply(pl) {
+                                pl.faith += 15; pl.resilience -= 15; pl.resources -= 15;
+                                pl.soulsBaptized += 26; pl.churchesPlanted += 2; pl.disciplesMade += 8;
+                                pl.legacyProgress = Math.max(pl.legacyProgress || 0, 85);
+                                awardBadge("🏛️", "神學奠基");
+                                return "本土門訓與神學教材順利出版，接班人更在鄰區開拓兩間新堂！";
+                            }
+                        },
+                        {
+                            ...baseStage.options[1],
+                            text: "🙏【信心】設長老團合力編寫門訓教材",
+                            onSuccess(pl) {
+                                pl.faith += 18; pl.resilience -= 8; pl.resources -= 6; pl.soulsBaptized += 14; pl.churchesPlanted += 2; pl.disciplesMade += 6;
+                                pl.legacyProgress = Math.max(pl.legacyProgress || 0, 80);
+                                awardBadge("👴", "屬靈父親");
+                                return "熬夜陪長老團整理本土牧養與門訓教材，終把完整傳承交在他們手中！";
+                            }
+                        },
+                        {
+                            ...baseStage.options[2],
+                            text: "🌱 交託本地青年接續整理牧養筆記"
+                        }
+                    ]
+                };
+            }
+            return baseStage;
+        }
+
         function renderStayFieldStage() {
-            const stage = STAY_FIELD_STAGES[stayFieldStepIndex];
+            const stage = getStayFieldStageForPlayer(stayFieldStepIndex, player);
             renderSecondHalfInteractiveView(stage, stayFieldStepIndex, STAY_FIELD_STAGES.length, 'stay_field');
         }
 
