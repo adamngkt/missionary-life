@@ -600,6 +600,10 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
             line-height: 1.45 !important;
         }
 
+        body.elder-xl-font #game-container .dirb-gate-pill {
+            font-size: 13px !important;
+            padding: 3px 9px !important;
+        }
     </style>
     <!-- Tailwind CSS CDN（在線增強，離線時自動靜默退回上方內嵌樣式） -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -9686,36 +9690,97 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
             return false;
         }
 
-        // 全選項動態成功率與失敗率計算引擎（結合動態上限與當前四維數值即時變動）
+        // 客觀風險分數計算（完全不與玩家個人數值掛鉤，只按選項本身行動風險與代價評估）
+        function getObjectiveOptionRiskScore(opt) {
+            if (!opt) return 0;
+            let score = 0;
+            const txt = opt.text || '';
+            const preview = opt.statPreview || '';
+            if (opt.isFaithCheck) score += 32;
+            if (typeof getOptionStatGate === 'function' && getOptionStatGate(opt)) score += 14;
+            if (/冒險|衝入|冒煙|前線|談判|涉水|連夜|急飛|獨木舟|沙暴|救人|跨海|搶救|轉移|北遷|對峙|突圍|孤注|火場|徒手|公開饒恕/.test(txt)) score += 12;
+            if (/代禱|撤離|暫退|暫避|翻譯|茶聚|請教|休養|退修|簡樸|安靜|明信片|有聲聖經|退居|避免介入|寫祈禱卡|送鹽藥|先託/.test(txt)) score -= 12;
+            // 依據選項原本標示的負面消耗幅度（如 身心-18、資源-20）量化行動強度
+            const negMatches = preview.match(/-(\d+)/g) || [];
+            let negTotal = 0;
+            for (const nm of negMatches) negTotal += parseInt(nm.slice(1), 10) || 0;
+            score += Math.min(28, negTotal * 0.7);
+            return score;
+        }
+
+        // 將同事件內的機率選項平均分為三類：'safe'（有把握 88%）、'mid'（不肯定 68%）、'risk'（冒險 50%）
+        function getOptionRiskTier(opt, idx, stageObj) {
+            if (opt.riskTier) return opt.riskTier;
+            if (opt.isMartyrRiskChoice) return 'risk';
+            if (opt.isSpecial) return 'safe';
+
+            const opts = (stageObj && Array.isArray(stageObj.options)) ? stageObj.options : [];
+            const probEntries = [];
+            let hasSafeAnchor = false;
+            opts.forEach((o, i) => {
+                if (!o) return;
+                if (o.isMartyrChoice || o.isBurnOption || isCompromiseOption(o) || o.isSpecial) {
+                    if (isCompromiseOption(o) || o.isSpecial) hasSafeAnchor = true;
+                    return;
+                }
+                if (o.isMartyrRiskChoice) return;
+                probEntries.push({ i, score: getObjectiveOptionRiskScore(o), isFaith: !!o.isFaithCheck });
+            });
+
+            if (probEntries.length >= 3) {
+                const sorted = [...probEntries].sort((a, b) => (b.score - a.score) || (a.i - b.i));
+                const rank = sorted.findIndex(e => e.i === idx);
+                if (rank === 0) return 'risk';
+                if (rank === sorted.length - 1) return 'safe';
+                return 'mid';
+            }
+            if (probEntries.length === 2) {
+                const sorted = [...probEntries].sort((a, b) => (b.score - a.score) || (a.i - b.i));
+                const rank = sorted.findIndex(e => e.i === idx);
+                if (hasSafeAnchor) {
+                    return rank === 0 ? 'risk' : 'mid';
+                }
+                if (sorted[0].isFaith || sorted[0].score >= 22) {
+                    return rank === 0 ? 'risk' : 'safe';
+                }
+                return rank === 0 ? 'mid' : 'safe';
+            }
+            const sc = getObjectiveOptionRiskScore(opt);
+            if (opt.isFaithCheck || sc >= 22) return 'risk';
+            if (sc >= 10) return 'mid';
+            return 'safe';
+        }
+
+        // 全選項三類風險機率引擎（有把握 88% / 不肯定 68% / 冒險 50%，完全不與人物數值掛鉤）
         function getOptionSuccessInfo(opt, idx, p, stageContext, stageObj) {
             const evId = (stageObj && stageObj.id) || '';
-            // 因果回響收割、生命最後遺願、下半場最終使命方向、傾囊奉獻選項屬於必成事件 (100%)
-            if (opt.isMartyrChoice) { return { rate: 100, failRate: 0, factorLabel: '🕯️ 至死忠心', govStat: 'faith', isDeterministic: true }; }
-            if (opt.isMartyrRiskChoice) { return { rate: 22, failRate: 78, factorLabel: '極低奇蹟機率 · 固定 22%', govStat: 'faith' }; }
+            if (opt.isMartyrChoice) { return { rate: 100, failRate: 0, riskTier: 'safe', badgeText: '至死忠心', factorLabel: '🕯️ 至死忠心', govStat: 'faith', isDeterministic: true }; }
+            if (opt.isMartyrRiskChoice) { return { rate: 22, failRate: 78, riskTier: 'risk', badgeText: '冒險', factorLabel: '極低奇蹟機率 · 固定 22%', govStat: 'faith' }; }
             if (evId.startsWith('echo_') || evId === 'stay_final_will' || (stageObj && stageObj.isFinalChoice) || opt.isBurnOption) {
-                return { rate: 100, failRate: 0, factorLabel: opt.isBurnOption ? '🔥傾囊必成' : '恩典必成', govStat: 'faith', isDeterministic: true };
+                return { rate: 100, failRate: 0, riskTier: 'safe', badgeText: '有把握', factorLabel: opt.isBurnOption ? '🔥傾囊必成' : '恩典必成', govStat: 'faith', isDeterministic: true };
             }
-
-            // 現實捷徑／妥協選項：100% 必成救急，但需承受靈命或身心代價
             if (isCompromiseOption(opt)) {
-                return { rate: 100, failRate: 0, factorLabel: '⚡ 現實捷徑（100%必成，需付代價）', govStat: 'faith', isCompromise: true, isDeterministic: true };
+                return { rate: 100, failRate: 0, riskTier: 'safe', badgeText: '捷徑 100%', factorLabel: '⚡ 現實捷徑（100%必成，需付代價）', govStat: 'faith', isCompromise: true, isDeterministic: true };
             }
 
-            // 【修訂】成功率不再與人物數值掛鈎，全部改為固定機率
-            // 1. 特殊強項選項：固定高把握 88%
-            if (opt.isSpecial) {
-                return { rate: 88, failRate: 12, factorLabel: '🌟專長選項 · 固定 88%', govStat: 'faith' };
+            const tier = getOptionRiskTier(opt, idx, stageObj);
+            if (tier === 'safe') {
+                return { rate: 88, failRate: 12, riskTier: 'safe', badgeText: '有把握', factorLabel: opt.isSpecial ? '🌟專長選項 · 有把握 (88%)' : '穩健之選 · 有把握 (88%)', govStat: 'faith' };
             }
-
-            // 2. 🙏 信心仰望突破選項：固定 65%（順服呼召者固定 +8% ➔ 73%），不與數值掛鈎
-            if (opt.isFaithCheck) {
-                const callBonus = (p && p.isObedientCalling) ? 8 : 0;
-                const rate = 65 + callBonus;
-                return { rate, failRate: 100 - rate, factorLabel: callBonus ? '🕊️呼召同在 · 固定 73%' : '🙏憑信跨步 · 固定 65%', govStat: 'faith' };
+            if (tier === 'mid') {
+                return { rate: 68, failRate: 32, riskTier: 'mid', badgeText: '不肯定', factorLabel: '進取嘗試 · 不肯定 (68%)', govStat: 'faith' };
             }
-
-            // 3. 一般選項：固定 78%，完全不受人物數值高低影響
-            return { rate: 78, failRate: 22, factorLabel: '固定機率 · 不與數值掛鈎', govStat: 'faith' };
+            // tier === 'risk'
+            const callBonus = (p && p.isObedientCalling && opt.isFaithCheck) ? 8 : 0;
+            const rate = 50 + callBonus;
+            return {
+                rate,
+                failRate: 100 - rate,
+                riskTier: 'risk',
+                badgeText: callBonus ? '🕊️冒險' : '冒險',
+                factorLabel: callBonus ? '🕊️呼召同在 · 冒險 (58%)' : '高風險突破 · 冒險 (50%)',
+                govStat: 'faith'
+            };
         }
 
         // 當一般選項判定「失敗」時的真實宣教挫折懲罰與敘事生成（配合動態上限適度扣減，避免開荒期一擊斃命）
@@ -10255,17 +10320,9 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
             const info = getOptionSuccessInfo(opt, idx, player, stageContext, stageObj);
             const rateCls = info.isCompromise
                 ? 'dirb-rate-risk'
-                : (info.rate >= 74 ? 'dirb-rate-high' : (info.rate >= 58 ? 'dirb-rate-mid' : 'dirb-rate-risk'));
+                : (info.riskTier === 'safe' ? 'dirb-rate-high' : (info.riskTier === 'mid' ? 'dirb-rate-mid' : 'dirb-rate-risk'));
             const btnMod = info.isCompromise ? 'is-compromise' : (opt.isFaithCheck ? 'is-faith' : '');
-            const badgeLabel = info.isCompromise
-                ? '捷徑 100%'
-                : (info.rate === 100
-                    ? '穩妥'
-                    : (info.rate >= 78
-                        ? '把握高'
-                        : (info.rate >= 62
-                            ? '有把握'
-                            : ((player && player.isObedientCalling && opt.isFaithCheck) ? '🕊️憑信心' : '憑信心'))));
+            const badgeLabel = info.badgeText || (info.isCompromise ? '捷徑 100%' : (info.riskTier === 'safe' ? '有把握' : (info.riskTier === 'mid' ? '不肯定' : '冒險')));
             const trendHtml = opt.isMartyrChoice
                 ? `<span style="color:#9A6826;font-weight:800;">🕯️ 至死忠心 · 直達殉道結局</span>`
                 : (opt.isMartyrRiskChoice
@@ -10275,11 +10332,12 @@ html,body{margin:0;padding:0}h1,h2,h3,h4,p{margin:0}button,input{font:inherit;co
 
             return `
                 <button onclick="resolveOptionWithRoll(${idx}, '${stageContext}')" class="dirb-opt-btn ${btnMod}">
-                    <div class="flex flex-col gap-0.5 min-w-0 flex-1">
+                    <div class="flex flex-col gap-1 min-w-0 flex-1">
                         <span class="dirb-opt-title text-[15px] sm:text-[15.5px] font-bold text-[#221B15] leading-snug">${cleanOptText || opt.text}</span>
                         ${trendHtml ? `<span class="dirb-opt-sub text-[11px] font-bold" style="display:flex;flex-wrap:wrap;align-items:center;line-height:1.35;">${trendHtml}</span>` : ''}
+                        ${metGateTags.length ? `<div class="mt-0.5"><span class="dirb-gate-pill inline-flex items-center text-[10.5px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">${metGateTags.join(" ")}</span></div>` : ""}
                     </div>
-                    <span class="dirb-rate ${rateCls}">${badgeLabel}</span>${metGateTags.length ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">${metGateTags.join(" ")}</span>` : ""}
+                    <span class="dirb-rate ${rateCls}">${badgeLabel}</span>
                 </button>
             `;
         }
